@@ -1,0 +1,75 @@
+# Project Pulse v2 — OpenSec / Antara Institutional Registry
+# 第七个 P0。前六个 P0 的数据对象依次是：
+#   测量行为（oss-scanner / osv-origins）、制度文本本体（ai-policy-registry）、
+#   规则被编译成 CI（vouch-registry）、价格（bounty-ledger）、
+#   产权释出形式（release-regime）、版本化文本的修改权（llvm-discourse）。
+# 本模块换的层是「发现能力的制度不对称」：
+#   **不是谁拥有代码，而是谁拥有先看见缺陷的能力，
+#     以及这个先看见有没有被写进任何官方时间线。**
+# 与 osv-origins/ 的分工：osv-origins 测「漏洞数据库的出处」（静态归属），
+# 本模块测同一漏洞在四处登记/发布序列中的先后（动态时序）。互补不重叠。
+
+source: blog+cve
+provider: rss+cveawg
+base_url: "https://opensec.in"
+data_dir: data/opensec-antar
+rate_limit: 30/min
+sync_script: opensec-antar/source-sync.sh
+
+# 唯一可匿名直连的入口。其余路径的坑见下 citation_rules。
+feeds:
+  - url: "https://opensec.in/blog/feed.xml"
+    name: OpenSec Blog
+    status: ok
+    note: "2026-12-01 实测 200 / 1,454 B / 2 items；pubDate 是真实时间（非日期占位）"
+
+cve_api:
+  url: "https://cveawg.mitre.org/api/cve"
+  note: "CVE Services API，匿名可读；失败时权威回落是数据仓储，见 citation_rules"
+
+# 增量口径 —— 本模块的产出就是这两个数，不是「今天有几篇文章」
+increment:
+  state: "blog feed 的 item guid 集合 + 已见 CVE 记录的快照"
+  metrics:
+    disclosure_lag: "blog.pubDate − cve.datePublished（发现方叙述比 CNA 公告晚几天）"
+    reserve_lag: "cve.datePublished − cve.dateReserved（CNA 从预留到发布几天）"
+  judgement: "两数同降 = 披露制度收紧；任一上升 = 能力不对称扩大"
+  note: "CVE 记录的 dateUpdated 常晚于 datePublished 数日 —— 公告不是终态，引用必须带 dateUpdated"
+
+# 已知关键读数（引用前核对原文，不用媒体转述）
+known_readings:
+  - cve: CVE-2026-99362
+    what: "Linux 内核 nfsd 的 pre-auth 堆溢出（fs/nfsd/nfs4state.c），NFSv4.1/4.2"
+    metrics: "CVSS 3.1 9.8 CRITICAL / AV:N AC:L PR:N UI:N"
+    timeline:
+      dateReserved: "2026-09-25"
+      cvePublished: "2026-11-19"
+      blogPublished: "2026-11-25"
+      cveUpdated: "2026-11-28"
+    readings:
+      reserve_lag: 55
+      disclosure_lag: 6
+      bug_age: "12 年（since Linux 3.16, 2014，CVE 描述自述）"
+      stable_refs: 8
+      credits: null
+    why: "同一条漏洞在四处登记序列里的先后全部可复算；且「存在 12 年 vs 叙述晚 6 天」两个尺度差三个数量级 —— 这才是本模块要长期记的数"
+
+# disclosures 账本（只能定向取，不做增量）
+disclosures:
+  url: "https://opensec.in/disclosures"
+  access: "Cloudflare + JS 渲染 → 普通 curl 403；必须走 https://r.jina.ai/https://opensec.in/disclosures"
+  snapshot_2026_12_01:
+    published_advisories: 92
+    repos_live: 6
+    repos_tracked: 15
+    severity: {critical: 0, high: 17, medium: 65, low: 10}
+    top_repos: ["FreeRDP/FreeRDP 67", "koala73/worldmonitor 6", "axios/axios 3", "openbao/openbao 3"]
+  why_not_pipeline: "单页只回 50 条 GHSA 链接、无 JSON API（/api/advisories、/feeds/advisories.json 全 404），且单日可达 23 条 —— 信噪比与 11-17 Research Square 同型"
+
+# 引用纪律
+citation_rules:
+  - "**直连只能信 /blog/feed.xml**：/rss.xml /index.xml /feed.xml(根) /blog/rss.xml 全 404；且 /rss.xml 的 404 页有 32,029 B，靠字节数判存活会全错"
+  - "Cloudflare 挑战页会以 HTTP 200 + 3KB HTML 返回（正文含 `Client Challenge`）；探测必须嗅探正文，不能只看状态码"
+  - "sitemap.xml 200 / 17 URL 但一条 /blog/* 都没有 —— sitemap 只能发现页面存在，不能枚举内容增量"
+  - "CVE 描述里的 `since Linux 3.16 (2014)` 是**发现方/内核侧自述**，不是第三方测得的潜伏时长；引用时须标明来源是 CVE 记录正文"
+  - "CVE `credits: null` —— 公开记录里没有任何署名，等于「谁发现的」在权威登记中不可见。这与发现方博客的自述形成不对称，引用必须分开写"

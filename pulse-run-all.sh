@@ -56,6 +56,11 @@ bash bounty-ledger/source-sync.sh --sync 2>&1 | tail -3
 bash bounty-ledger/source-sync.sh --verify 2>&1
 echo ""
 
+echo "########## PART 6: Disclosure Timing (opensec-antar 披露时序) ##########"
+bash opensec-antar/source-sync.sh --sync 2>&1 | tail -3
+bash opensec-antar/source-sync.sh --verify 2>&1
+echo ""
+
 echo "===== 采集完成 $(date '+%Y-%m-%d %H:%M %Z') ====="
 } >> "$OUT" 2>&1
 
