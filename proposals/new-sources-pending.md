@@ -1663,3 +1663,140 @@ OSAA 和 Tokenomics Foundation 虽未独立建管线，但以下信号值得通�
 4. **mosquitto 合并权单点化：名册侧的通道是有的，但只有 2 个活跃 committer（11-21 线索 3 的本轮实测）** —— `projects.eclipse.org/projects/iot.mosquitto/who` 可读（200 / 62 KB），页面给出 **Committers: Roger Light、Ian Craggs**，**Historical Committers: Tatsuzo Osawa、Pierre Fersing**；四人各有人页（`/CM/{rlight,icraggs,pfersing,tosawa}`）。即：**Eclipse 撤权通道确有实际增删动作**（两人已转 Historical），**不是「没有通道」，是「通道用过但当前名册只剩两人」**。GitHub 侧 `pulls?state=closed` 抽样 50 条中 17 条已合并，2026-11 的四条合并全部由 ralight 本人操作，与上游读数一致。→ **判据修正：mosquitto 的问题不是「撤权通道缺失」，而是「撤权之后没有补人」** —— 结构性风险从「不可撤」变成「无人可授」。`projects.eclipse.org/projects/iot.mosquitto/releases` 路径 404（该站已不按此 URL 组织 release review），故「release review 记录」这一项仍未取得，需另找入口。
 5. **「入口判断错就报不可得」再添三例，且这轮出现了新的失败形态：返回 200 但不是你要的东西**（11-17 那条固定动作的第 7–9 次）—— ① `/c/announcements/8` 返回 200 但 8 是 LLDB；② `www.ic3.gov/CSA/rss.xml` 返回 200 但**内容是 HTML 列表页**（`content-type: text/html`，56,675 B，与 `/CSA` 同字节数）—— 看状态码 200 会误判 feed 存在；③ `blog.barracuda.com/feed` 不带 `--compressed` 时下载 23,569 B 的 **gzip 字节流**，正则数出 0 个 `<item>`，加 `--compressed` 后正常解析出 10 条。**升级判据（写入方法）：探测 feed 必须同时核对 `content-type` 与 `Accepts-Encoding` 处理，不能只看 HTTP 200 和字节数。** IC3 的正确入口是 `/CSA` 列表页的 37 个 `CSA/YYYY/NNNNNN.pdf` 链接（HTML 正则提取，单页、无分页）；Barracuda 正确入口是 `feed` + `--compressed`（10 条，最新 2026-11-20）。
 6. **「政府软件释出点」应当按层级归档，而不是按来源计数**（11-24 Genesis vs 11-17 IRS-Public）—— 两者是同一命题的两个层级：`release-regime/` 测的是**机构内部把生产边界画进公开仓库**（税务局，10 仓 0 release，三种产权状态并存）；`gitlab.osti.gov/genesis` 是**国家级任务把 agent 技能包释出**。判据差异：前者的可数指标是「逐仓许可状态分布」，后者的可数指标应当是「释出物与委托任务的对应关系」（技能包对应哪条任务、谁验收）。**在拿到这条对应关系之前，不用第二个数据源，只用 `release-regime/` 加一个对照注脚。**
+
+## 新来源评估 — 2026-11-25 ~ 2026-12-01 队列（P0 ×1 / P1 ×4 / P2 ×3 / 排除 ×6）
+
+> 队列文件 7 份（11-25 / 11-26 / 11-27 / 11-28 / 11-29 / 11-30 / 12-01），其中 12-01 明确「无新来源」。
+> 提取候选 **14 个**，去重后 **13 个**（`shirudo-dev/shirudo` 在 11-25 / 11-26 重复出现），排除 **6 个**，P0 **1 个**（`opensec-antar`）、P1 **4 个**、P2 **3 个**。
+> 所有实测时间 **2026-12-01 04:30–05:20 CST**，命令与读数均为一手。
+
+### P0 落地（独立模块）
+
+#### `opensec-antar/` — 「谁先看见」：披露时序与补丁/公告时间线的错位
+
+- **为什么它是 P0，且这次换的是哪一层**：前六个 P0 的数据对象依次是 测量行为（oss-scanner / osv-origins）、制度文本本体（ai-policy-registry）、规则被编译成 CI（vouch-registry）、价格（bounty-ledger）、产权释出形式（release-regime）、版本化文本的修改权（llvm-discourse）。**本模块处理的是「发现能力的制度不对称」** —— 不是谁拥有代码，而是**谁拥有先看见缺陷的能力，以及这个先看见是否被写进任何官方时间线**。
+- **NIE 轴（5 轴全部命中，这是本库迄今唯一 5/5 的候选）**：
+  - **Coase 4（企业边界）**：`opensec.in/disclosures` 的账本给出 92 条公告、6 个上线仓 / 15 个追踪仓 —— 一家公司把「发现能力」做成了对外可数的资产，边界画在「自动化发现 + 协调披露」而不是「卖扫描器」。
+  - **Williamson 4（混合治理）**：CVE 记录体的四个时间戳（`dateReserved` / `datePublished` / `dateUpdated` / 内核侧实际修复提交）分属 **CNA（Linux）** 与 **发现方（OpenSec）** 两套流程；协调披露本身就是市场-科层之外的第三种治理结构。
+  - **North 4（制度变迁）**：同一漏洞的三条时间线可逐条对照 —— 内核修复进入 stable（8 条 `git.kernel.org/stable/c/...` 引用）、CNA 发布、发现方公开。制度的「先后顺序」是这段文字最可计数的部分。
+  - **Ostrom 4（公共池塘）**：CVE 编号是典型公共池塘资源（限额、分配、权威登记）。发现方先于 CNA 公开发布，是把「谁登记」的边界规则重新拉回争抢。
+  - **A&R 4（包容性/汲取性）**：披露速度差 = 能力不对称的制度化。谁掌握自动化发现，谁就掌握时间维度的先手。
+- **本轮一手读数（2026-12-01 实测，全部可复算）**：
+  - `CVE-2026-99362`（CVE Services API `cveawg.mitre.org/api/cve/CVE-2026-99362`，**200 / 9,415 B**）：
+    - `assignerShortName: Linux`，`dateReserved 2026-09-25T10:25:14Z`，**`datePublished 2026-11-19T14:22:44Z`**，`dateUpdated 2026-11-28T22:04:33Z`
+    - `metrics`：CVSS 3.1 **9.8 CRITICAL**，`AV:N/AC:L/PR:N/UI:N`（纯网络、无认证）
+    - `credits: null`；`references` **8 条**，全部为 `git.kernel.org/stable/c/<sha>` 修复提交；`affected.programFiles: fs/nfsd/nfs4state.c`
+  - OpenSec 博文《NFS2ROOT: a 12-year-old pre-auth remote root in the Linux kernel's NFS server》`/blog/nfs2root-cve-2026-99362`：**`pubDate 2026-11-25T19:52:40Z`**
+  - **⇒ 度量出来的错位：文档侧公告 2026-11-19 已发布，发现方叙述 2026-11-25 才公开 —— 6 天。但 CVE 描述本身写明缺陷「since Linux 3.16 (2014)」，即这条漏洞在没有公开叙述的情况下存在了 12 年。** 这才是本模块要长期记的数：**不是「公告晚了几小时」，而是「已知 × 未公开」的时长。**
+  - CVE 记录 `dateUpdated 2026-11-28` 晚于公告 9 天 —— 公告后仍在修订，说明公告文本不是终态。判据：**任何「公告已发布」的结论都必须带 `dateUpdated`。**
+- **数据源状态（三条通道，各自的坑都记下来）**：
+  - ✅ **`https://opensec.in/blog/feed.xml` 是唯一可匿名直连的入口**：**200 / 1,454 B / 2 items**，`pubDate` 为**真实时间**（非日期占位）。坑：`/rss.xml`、`/index.xml`、`/feed.xml`（根）、`/blog/rss.xml` **全部 404**；`/feed`、`/`、`/blog`、`/disclosures`、`/changelog` 对普通 UA **403**。
+  - ✅ **`/sitemap.xml` 200 / 1,179 B**，列 17 个 URL（`/changelog` `/benchmarks` `/disclosures` `/newsletter` `/founders/*` `/grace` `/antara` 等），**但 sitemap 里没有 `/blog/*` 条目** —— 又一条「sitemap 在但内容不全」的反例。
+  - ⚠️ **`/disclosures` 与 `/blog` 是 JS 渲染 + Cloudflare 挑战**：普通 `curl` 403 / Cloudflare `Client Challenge`；必须走 `https://r.jina.ai/https://opensec.in/disclosures`（**200 / 22,134 B**）。已从该通道取得账本：**92 条已发布公告 / 6 个上线仓 / 15 个追踪仓 / Critical 0 / High 17 / Medium 65 / Low 10**；单页返回 **50 条** GHSA 链接，无 JSON API（`/api/advisories`、`/feeds/advisories.json` 全 404）。
+  - ⚠️ **信噪比是它不能做「日报来源」的原因**：`/blog/feed.xml` 至今 **2 条**（2026-11-25 NFS2ROOT、2026-10-21 Pi-Bolt）。**62 天 2 篇**，与 11-17 Research Square 同类：可获取 ≠ 可监测。真正的增量在 `/disclosures`（Oct 19 单日 23 条），但那页必须走代理且无结构化接口 → **disclosures 只做「需要时定向取一条」**，管线只同步 blog feed + CVE 记录。
+- **增量口径**：
+  - `blog feed` item guid 集合差异 → 新博文；
+  - 对每条博文里出现的 `CVE-YYYY-NNNNN` 取 CVE Services API，落四个时间戳与 8 条修复引用；
+  - **可计数指标固定为两个**：`disclosure_lag = blog.pubDate − cve.datePublished`；`latency = cve.datePublished − cve.dateReserved`。两个数都下降 = 披露制度收紧；任一上升 = 能力不对称扩大。
+- **为什么不与其他模块重叠**：`osv-origins/` 测的是「漏洞数据库的出处」；本模块测的是**同一漏洞在四处登记/发布序列中的先后**（内核 stable 提交 → CVE 预留 → CVE 发布 → 发现方叙述）。前者是静态归属，后者是动态时序。
+- **建议触发条件（升为日常日报来源）**：① blog feed 连续 4 周 ≥1 条/周 → 从「定向」升「轮询」；② `/disclosures` 出现可机读接口（任何 `.json`/`.csv`）→ 立刻把账本纳入增量。
+
+### P1（观察期）
+
+## 2026-11-25 — Regulation & Governance（Wiley, ISSN 1748-5991）
+- 评级：**P1（队列建议「待确认 → ✅ 活跃」，本轮实测支持「活跃」但**不支持**「主题高信噪」）
+- 来源类型：监管治理学术期刊（SSCI）
+- NIE 典型性分析：North 4（制度变迁的过程研究主阵地）/ Williamson 3（混合治理结构的实证论文源）/ Ostrom 2 / Coase 2。**上游给的 #222 例（EIF 稀释条款级追溯，DOI 10.1111/rego.70217）成立**，说明该刊足以支撑「条款级制度过程」研究。
+- 数据源状态（2026-12-01 实测）：
+  - ✅ **`https://onlinelibrary.wiley.com/feed/17485991/most-recent` 200 / 339,628 B / 84 items**，`pubDate` 真实（11-29 / 11-28 / 11-25 / 11-23 …），`link` 含 `doi: 10.1111/rego.xxxxx?af=R` 可直接解析 DOI
+  - ❌ 整刊页 `/journal/17485908` 仍 403（与 11-17 记录一致）
+  - ⚠️ **信噪比读数（本轮新增，最重要）**：近 **7 天 84 条**里，标题命中 `open source` / `open-source` / `opensource` 的 **0 条**。近 30 天标题逐条看：Standards as Authority（EU 全球森林治理）/ Cultural Capture Without Captors / Regulatory Sandboxes / Due Diligence Regulation in Value Chains / Born to Govern or to Extract —— **议题全是「监管制度」，但研究者并不研究开源**。
+- **为什么不升 P0**：**它是「理论工具库」，不是「开源事件流」**。命中率在高频窗口下接近 0，建每日管线只会天天返回「无命中」。正确用法是**定向检索**（关键词 `open source` × Crossref `ISSN:17485991`），而不是 feed 轮询。
+- **判据修正（写入方法）**：期刊类来源的「活跃」只能证明**产出稳定**，不能证明**主题相关**。评估期刊必须同时报「N 天 / N 条 / 关键词命中数」，缺第三个数的「活跃」结论没有信息量。
+- 建议触发条件：① Crossref 按 ISSN + `query.bibliographic=open source` 的近 90 天命中 ≥3 条 → 建定向检索脚本；② 出现专刊（special issue）以 OSS 治理为题 → 直接做一次专题对读。
+
+## 2026-11-26 — OFTA（Open Financial Trust Alliance，ofta.io）
+- 评级：**P1（维持「待人工确认」，本轮首次实测但其「持续产出」证据目前为零）**
+- 来源类型：基金会项目站（LF Charities 旗下反欺诈跨行业互操作联盟）
+- NIE 典型性分析：Ostrom 4（跨行业反欺诈共享数据 = 典型的公共池塘，搭便车与边界规则是核心）/ Williamson 3（联盟 = 混合治理显式形态）/ A&R 2。
+- 数据源状态（2026-12-01 实测）：
+  - ✅ `https://ofta.io/` 200 / 3,038 B
+  - ⚠️ **`/news` 200 / 57,192 B，但正文只有 `<h1>News</h1>`，无任何文章节点、无 `/news/<slug>` 链接，唯一日期是 2026-11-17** —— 即「新闻页存在，但没有一条新闻」
+  - ❌ `/feed`、`/feed.xml`、`/blog`、`/sitemap.xml` 全部返回 **「Client Challenge」**（3,038 B HTML，伪装成 200）—— 又一条「200 但不是你要的东西」
+  - ✅ 页脚可核：`https://lf-charities.org/policies`、`/trademark-policy/`（确属 LF Charities）
+- **为什么停在 P1 不降 P2**：NIE 典型性够高（Ostrom + Williamson 两轴强），缺的只是**产出证据**；这类联盟常在启动后 3–6 个月才发第一份框架文本。
+- 建议触发条件：① `/news` 出现第一条带 slug 的文章 → 立即复测；② 发布第一份分类法/类型学互操作框架 PDF → 做一次「谁定义欺诈分类」的专题（**定义权 = 边界规则**）。
+
+## 2026-11-25 — AMPEL 项目档案（ampel-platform/ampel + ampel-wiki.eu）
+- 评级：**P1（「监管约束下能否长出社区治理」的长期复测对象；本轮读数推翻队列的一半判断）**
+- 来源类型：受监管领域开源项目的治理档案（MDR/医疗器械，仓库同含源码 + QMS + 监管手册 + 法律意见）
+- NIE 典型性分析：Williamson 4（监管义务被写成 QMS 流程 = 混合治理的最硬约束形态）/ North 3（「用减法合法化」——删掉数据输入模块使产物落在「软件」定义之外，是**改边界以绕开制度**的清晰样本）/ Ostrom 3（监管义务是否在结构上排除社区自治）/ A&R 3（合规成本成为准入壁垒）。
+- 数据源状态（2026-12-01 实测，`api.github.com`）：
+  - ✅ `created_at 2026-06-07`，`pushed_at 2026-11-24`，license **MIT**
+  - ⚠️ **队列报「0★ / 0 fork / 18 PR 全内部」已过期**：实测 **30★ / 4 fork / 8 open issues / 3 watchers**
+  - ✅ **26 条 PR（state=all）全部来自 3 个账号**：`DiCanio` 15 / `deleonio` 7 / `Steinbach-D` 4 —— **外部 PR 仍为 0**，队列的「全内部」结论成立，但依据须换成这个逐账号计数，不是星数
+  - ⚠️ 本机对 `ampel-wiki.eu` 未单测（本轮未取到），引用 wiki 内容前需再核
+- **为什么不升 P0**：**0 外部 PR 是结论，不是数据流**。它的价值在 2–4 周一次的复测判据（外部 PR 数 / 非作者发起的 issue 数 / CODEOWNERS 是否新增外部路径），一条 `gh api` 就能取完，不需要管线。
+- 建议触发条件：① 出现第一个非上述 3 账号的 merged PR → 「监管义务是否排除社区」得到第一个反例，做专题；② 仓库出现 `GOVERNANCE.md` 或 `CODEOWNERS` → 治理结构开始显式化，届时建档。
+
+## 2026-11-25 / 11-26 — shirudo-dev/shirudo（OpenAI × Cisco eBPF 运行时防护）
+- 评级：**P1（队列两次提「待人工确认」；本轮实测：星数增长确认是推广事件，不是计数口径变化）**
+- 来源类型：开源项目仓库（BSD-2-Clause）
+- NIE 典型性分析：Coase 4（双巨头背书启动的产权/托管边界）/ Williamson 4（贡献谱系几乎全为内核/Isovalent 维护者 = **把外部社群权威转成内部成员**完成的整合）/ North 3（是否向中立基金会提交托管提案）/ A&R 2。
+- 数据源状态（2026-12-01 实测，`api.github.com`）：
+  - ✅ `created_at 2026-10-13`，`pushed_at 2026-11-30`，license **BSD-2-Clause**
+  - ✅ **2,566★ / 276 fork / 150 open issues / 11 watchers**（11-25 本库自测 1,598★ → 11-26 上游 2,129 → 今日 2,566，**六天 +61%，增速已连续两周不衰减**）
+  - ✅ **组织只有 3 个仓库**（`shirudo` 2,566★ / `shirudo.dev` 6★ / `.github` 0★）
+  - ✅ **contributors 22 人**：`borkmann` 1,198 / `jrfastab` 345 / `sinkap` 72 / `utaal` 67 / `michi-covalent` 43 …… `lizrice` 5
+  - ❌ **`CODEOWNERS` 在三个常见路径全部 404**（`.github/CODEOWNERS` / `CODEOWNERS` / `docs/CODEOWNERS`）—— 队列线索 1 的第一条判据（「CODEOWNERS 里是否出现非 OpenAI/Cisco 实体」）**目前无法回答，因为文件不存在**
+  - ⚠️ **`releases` 只有 1 条**：`test-kernel-45212180772`（2026-11-23）—— **tag 名是 CI 产物，不是发布版本**。「有无正式 release」本身是一个制度读数：**项目已 48 天、2.5k★，但没有一个对外承诺的版本号。**
+  - 星/关注比 **2,566 : 11 = 233:1**（本库经验阈值 >200:1 = 发布会驱动 star，见 2026-10-26 阿里巴巴 9 项目规律）
+- **为什么不升 P0**：项目仅 48 天，**所有长期判据（托管去向、名册外溢、版本承诺）都还没到可观测时点**。现在建管线只会每天记录同一个 0。
+- 建议触发条件（把判据换成可执行的）：① 出现 `CODEOWNERS`，且其中出现非 `@openai/*` / `@cisco/*` 实体（**注意：文件当前不存在，第一步应是「它出现」而非「里面有谁」**）；② 出现第一个非 CI 产物的 tag（形如 `v0.1.0`）；③ 向 CNCF / LF / OpenSSF 提交托管提案。
+
+### P2（记录备案）
+
+## 2026-11-29 — malspark.com（GGUF 供应链扫描）
+- 评级：**P2（「模型分发层要不要 SBOM / 签名」的可复核一手数据，但作为来源不达标）**
+- 来源类型：安全研究博客（厂商）
+- NIE 典型性分析：Ostrom 3（模型分发层是尚未建立记账规则的新公地：3,273,389 个 HF 仓库里 5 个恶意 = **边界未被定义时的真实搭便车率**）/ North 2。
+- 数据源状态（2026-12-01 实测）：
+  - ✅ `https://malspark.com/` 200 / 78,966 B；**`/blog/rss.xml` 200**，但 **仅 2 items**（2026-11-27 GGUF 恶意模型 / 2026-11-12 Latrodectus 对比），`pubDate` 为 `00:00:00 GMT` **日期占位**，带 `dc:creator` 与 `category`（可做分类过滤）
+  - ❌ `/feed.xml`、`/index.xml` 均 404；`/sitemap.xml` 200 / 3,628 B 但**主要是产品文档页**
+- **为什么不建管线**：**2 篇文章 = 一个厂商的产品说明配一篇研究**。队列推荐理由里的「3,273,389 仓库 / 5 个恶意 / 2,428 次下载」全部来自**同一篇**文字，是可引用的一次性数据，不是持续信源。
+- 建议触发条件：① feed 条目 ≥10 且月更 → 升 P1；② 出现第二家独立机构对同一批 GGUF 的复核 → 该议题升格为「模型分发的第三方审计」专题（与 #46 VulnCheck 的第三方账单同型）。
+
+## 2026-11-28 — Xu / Medappa / Tunc 研究组（蒂尔堡大学）
+- 评级：**P2（队列判断正确：记为作者实体，不入来源池）**
+- 来源类型：学术作者组
+- NIE 典型性分析：North 3（AI 评审对维护负担的制度性影响）/ Williamson 2。
+- 数据源状态（2026-12-01）：arXiv `2611.22793` 可核（本机有缓存 `abs` 页）。大学官网不发布制度文本 —— 与 11-29 zenodo Heander 组同型：**「作者实体」不是「来源」**。
+- 建议触发条件：出现第三篇同方向论文 → 判为稳定研究纲领，届时做「AI 评审改变维护者制度」专题。
+- 附：11-29 的 **zenodo Heander 组**（`10.5281/zenodo.23978257`）、**xinyadu.github.io**（单篇实验博客）同判 **P2 / 不建议加入**，与队列结论一致，此处合并记录不单列。
+
+## 2026-11-27 — `ai-openshell/openshell`（CNCF Sandbox）
+- 评级：**P2（队列定性准确：「建档但不当来源」，本轮补实测）**
+- NIE 典型性分析：Williamson 4（守门只约束「谁能合代码」，不约束「谁长期持有合代码的权力」—— 这是**权限与产权分离**的教科书样本）/ A&R 3（NVIDIA 自循环一手：`a85e89b` 增补 `@FrostGod`，PR #5175 / issue #5174 均由本人提出，`TaylorMutch` 合入）。
+- 数据源状态：GitHub API 可用；12 个仓库、除主仓外全部 <20★（与 11-27 队列一致）。
+- **为什么不升级**：这是**被观察对象**（Project Pulse 标本），不是制度文本发布源；且它的关键判据已由本库手工核完，不需要数据流。
+- 建议触发条件：① 出现第二位非 NVIDIA / 非 Red Hat 维护者；② 任一 `area:*` 出现第二个组织；③ 向 CNCF 申请 Incubation。
+
+### 排除来源
+
+| 来源 | 原因 |
+|------|------|
+| `inferact.ai`（11-26） | ⏭️ **不是来源，是待追溯实体**。实测 `api.github.com/users/vllm-agent`：`type: User`、`created_at 2026-03-31`、`public_repos 2`、**`name` / `company` / `email` / `bio` 全为空** —— 即「已存在一个账号，但没有任何可归属信息」。**这正是 11-26 线索 6 那个先行指标的当前状态：agent 有账号、无归属。** 记录到 vLLM 治理分析，不入来源池 |
+| `front-matter.io`（11-26） | ⏭️ **当前不可得且非来源**：`curl -L` 返回 `000`（TLS 证书校验失败），`-k` 跳过校验后 **503 / 20 B**。且队列自评「发布平台而非制度文本生产者」正确。**判据补充：`rc=60` = 证书问题，不是站点消失；报「不可得」须区分 TLS 失败 / 503 / 404 三种** |
+| `CodeAssureLabs/external-feedback-coding-agents`（11-26） | ⏭️ 单一论文附录仓（0★/0fork），非连续来源；作为「可复算研究范式」登记即可 |
+| `jakub.jankiewicz.org`（11-28） | ⏭️ 队列自评正确：单篇 HN 1,291 pts 博客，入池会把热度误当质量（与 11-30 线索 4 同判） |
+| GitHub Community Discussions #185387（11-27） | ⏭️ **一条讨论 ≠ 一个来源**。判据仍是「是否持续产出可核验的制度文本」，今日不达标 |
+| `QuixiAI/nvdriver`（12-01） | ⏭️ 队列定性正确：被观察对象（Project Pulse 标本），不是制度文本发布源 |
+
+### 本轮制度信号（队列附带，非独立数据源）
+
+1. **「入口判断错 → 报不可得」本轮 +5 例，且出现第三种失败形态：200 但掩着 Cloudflare 挑战。** ① `opensec.in` 根 / `/blog` / `/disclosures` / `/changelog` 对普通 UA 全 403，但 `/blog/feed.xml` **200**；② `ofta.io/feed`、`/blog`、`/sitemap.xml` 返回 **3,038 B 的 `Client Challenge` HTML，HTTP 200**；③ `opensec.in/rss.xml` 是 404 但返回 **32,029 B 的 HTML 404 页**（字节数比正常页还大，靠字节数判存活会全错）；④ `front-matter.io` 的 `000` 是 **TLS `rc=60`**，不是站点消失；⑤ `malspark.com` 的 `/feed.xml` 404 而 `/blog/rss.xml` 才是真入口。**固化判据：探测信源必须同时核对 `content-type` + 正文首 200 字节是否含 `Client Challenge` / `Just a moment` / `Attention Required`，且 feed 路径必须按 `/blog/rss.xml`、`/blog/feed.xml`、`/feed`、`/index.xml` 四条依次试。**
+2. **「sitemap 存在 ≠ sitemap 完整」第二次出现（11-24 IC3 之后）**：`opensec.in/sitemap.xml` 200 / 17 个 URL，**却一条 `/blog/*` 都没有**；`malspark.com/sitemap.xml` 200 / 3,628 B，**主要是产品文档页，不含研究文章**。**判据：sitemap 只能用来发现页面存在，不能用来枚举内容增量。**
+3. **「期刊活跃 ≠ 议题相关」—— 期刊类来源评估必须报三数**（Regulation & Governance 本轮实测）：近 7 天 **84 条、标题命中开源 0 条**。上游 11-25 建议把该刊由「待确认」升「✅ 活跃」，**产出一半成立、主题一半不成立**；用它支撑「开源政策制度过程研究」时，必须走 Crossref 关键词定向检索，不能靠 feed。
+4. **「星数增长 ≠ 质量信号」得到第二次实证**：`shirudo` 11-25 1,598★ → 12-01 **2,566★**（+61%，六天），星/关注比 **233:1**，而组织只有 3 个仓、**无 CODEOWNERS、无非 CI 产出的 tag**。判据（沿用 10-26 公司捐赠型开源规律）：**星/关注比 >200:1 时，星数只能证明推广，不能证明采用。**
+5. **「文档写了、发布没做」第三次出现**：`shirudo` 唯一的 release tag 是 `test-kernel-45212180772`（CI 产物，2026-11-23）；`opensec` 的公告 `CVE-2026-99362` 在 **11-19** 已发布，发现方叙述 **11-25** 才出现，而 CVE 记录 **11-28** 仍在被改（`dateUpdated`）。**同族症状：形式上的「已发布」与实质上的「可读」之间有 6–9 天缺口。**
+6. **Assisted-by 仍未进入内核文档（12-01 线索 2 的一手复核）**：`https://docs.kernel.org/process/submitting-patches.html` **200 / 69,594 B** 中 `Assisted-by` 出现 **0 次**，`Co-developed-by` **14 次**。即：**GitHub Search API 能在 `torvalds/linux` 上数出 1,873 条 `Assisted-by: Claude`，但官方提交规范至今不定义这个标签。**「可见 ≠ 可授权」确认成立，DCO 二十年来第一次需要重新定义。
