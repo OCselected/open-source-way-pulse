@@ -1,0 +1,94 @@
+# Project Pulse v2 — CAMARA Fund Governance (出资类别的席位与规则权重) Registry
+# 第八个 P0。前七个 P0 的数据对象依次是：
+#   测量行为（oss-scanner / osv-origins）、制度文本本体（ai-policy-registry）、
+#   规则被编译成 CI（vouch-registry）、价格（bounty-ledger）、
+#   产权释出形式（release-regime）、版本化文本的修改权（llvm-discourse）、
+#   发现能力的制度不对称（opensec-antar）。
+# 本模块换的层是「出钱与决策权之间的兑换率」：
+#   不是谁写代码，也不是谁先看见缺陷，而是谁按哪一档出资就自动获得几席，
+#   以及谁对宪法文本握有否决权。
+# 与 llvm-discourse/ 的分工：llvm-discourse 测「版本化文本被谁改」；
+# 本项目测「谁能改、以及那个『谁能改』是不是明码标价的」。
+#
+# 立项依据（2026-12-08 新来源评估，来源 CAMARA Project，队列 12-05 建议「待确认」）：
+#   队列推荐理由是「商业接口规范 + spec 合并权 + 董事会构成 = 标准所有权的可复核样本」。
+#   评估结论：与「合并权」无关（合并权在 CODEOWNERS，属技术层），
+#   真正的可复核对象是两套章程里两套不同的席位分配规则。故按此定名与设计。
+
+source: governance-docs
+provider: github-raw+pdf
+base_url: "https://github.com/camaraproject/Governance"
+data_dir: data/camara-fund-governance
+rate_limit: "api.github.com 未认证 60/h（评估中已撞限流）；脚本默认只用 raw. 通道"
+sync_script: camara-fund-governance/source-sync.sh
+
+# 唯一可用入口。camaraproject.org 整站对 curl 返回 200 + 3,038 B 的 Client Challenge 页，
+# /wp-json/ 同样被挡；raw.githubusercontent.com 无挑战、无 UA 限制。
+endpoints:
+  - url: "https://raw.githubusercontent.com/camaraproject/Governance/main/PARTICIPANTS.MD"
+    name: "参与者名册（组织 × 人名 × GitHub ID）"
+    status: ok
+    note: "2026-12-08 实测 45,121 B；解析出 1,330 人 / 491 个组织 / 其中 Google+Google Cloud 共 11 行"
+  - url: "https://raw.githubusercontent.com/camaraproject/Governance/main/ProjectCharter.md"
+    name: "Technical Charter（技术治理：TSC 席位与修订门槛）"
+    status: ok
+    note: "29,356 B；TSC = 12 席 Sub Project + 3 席 EUC + GSMA/TMForum 各 1 非投票席；全文 funding/membership fee 出现 0 次"
+  - url: "https://raw.githubusercontent.com/camaraproject/Governance/main/CAMARA%20Fund%20Participation%20Agreement%20and%20Funding%20Charter.pdf"
+    name: "出资契约（Directed Fund Charter，Exhibit B 治理 + Exhibit C 费用）"
+    status: ok
+    note: "489,065 B PDF；本机无 pdftotext/pypdf，文本由 read_file 抽取落盘为 camara-fund-charter-YYYY-MM-DD.txt"
+    trap: "PDF 是唯一写明『哪一档多少钱换几席』的文本；只看 GitHub 的 .md 会得出『治理与钱无关』的错误结论"
+  - url: "https://www.linuxfoundation.org/press/rss.xml"
+    name: "LF 官方新闻 RSS（任命/新成员的一手口径）"
+    status: ok
+    note: "2026-12-08 实测 200 / 30,701 B / 10 items，pubDate 真实；CAMARA×Google 稿 2026-12-03T17:00:01Z"
+  - url: "https://camaraproject.org/"
+    name: "项目官网（董事会/委员会名单）"
+    status: blocked
+    note: "curl 一律 200 + Client Challenge；r.jina.ai 通道 403 / 134 B。名单须走 web_extract 快照，不入自动管线"
+
+# 增量口径：本模块的产出是四个数 + 一条名单快照
+increment:
+  state: "PARTICIPANTS.MD 的组织集合 + 两套章程的席位条款 + PDF 的 Exhibit C 段落"
+  metrics:
+    participants_orgs: "名册去重组织数（2026-12-08 = 491；2025-12-22 = 477）"
+    bigtech_rows: "名册中 Google/Google Cloud 行数（2026-12-08 = 11）"
+    premier_seat_price: "Premier 档年费 ÷ 自动董事席位 = $50,000 / 1 席（Exhibit C + §2.b）"
+    general_seat_price: "General 档年费 ÷ (每 10 家 1 席，上限 3 席) = 最低 $2,500×10 = $25,000 才凑到 1 席"
+  judgement: "两档的每席价格差（指派 $50,000 vs 选举 $25,000 起）就是『指派权』的价格；差距缩小＝席位在贬值"
+  note: "PARTICIPANTS.MD 是参与名册，不是出资名册——Fund Charter §4.b 明写参与组织非会员"
+
+# 已知关键读数（引用前核对原文，不用媒体转述）
+known_readings:
+  - date: "2026-12-08"
+    reading: "TSC 席位 = 12 Sub Project + 3 EUC + 2 非投票（GSMA/TMForum），全部由 Maintainer 选举或 EUC 选举产生；Technical Charter 全文 0 次出现 funding / membership fee / premier"
+    source: "Governance/ProjectCharter.md §Governance"
+  - date: "2026-12-08"
+    reading: "Fund Charter §2.b：Premier 成员可派 1 名董事 + 任何委员会 1 名投票代表；§4.a.i：Outreach Committee 中 General 成员只能派非投票观察员。年费 $50,000（Exhibit C）"
+    source: "CAMARA Fund Charter Exhibit B/C"
+  - date: "2026-12-08"
+    reading: "Fund Charter §13.a 修订门槛 = 董事会 2/3 且 2/3 法定人数 + LF 批准；Technical Charter 修订门槛 = TSC 2/3 + LF Projects 批准。两套门槛不同：钱能改 Fund Charter，不能直接改技术席位"
+    source: "两份章程 Amendments 条款"
+  - date: "2026-12-08"
+    reading: "G&A：LF 抽取首 $1M 的 9%、超出部分 6%（§11.b），且 LF 对任何费用与现金收入有保管权和最终使用权（§11.a）"
+    source: "CAMARA Fund Charter §11"
+  - date: "2026-12-03"
+    reading: "Google 的三步进入：10-14 Christiaan Brand 先入名册；11-11 / 11-18 另两人（Ricardo Martínez Barrero、Johanna Kollar）入名册；12-03 才由 LF 新闻稿宣布 Christiaan Brand 以 Premier Member 身份入董事会——『入董事会』发生在『入名册』之后约 50 天"
+    source: "Governance commits 6d8dda77 / 80e93ad7 / 1e05a694；LF press RSS 2026-12-03"
+  - date: "2026-12-08"
+    reading: "Google 仍未出现在 Codeowner 默认名单（Commonalities/CODEOWNERS 默认 5 人：rartych / PedroDiez / jlurien / eric-murray / bigludo7）；董事会席 = 1，代码合并权 = 0"
+    source: "Commonalities/CODEOWNERS"
+
+# 结构化数据（另一条可复算通道，本轮实测但未纳入管线：输出由 bot 每日重写，diff 噪声大）
+secondary:
+  - url: "https://raw.githubusercontent.com/camaraproject/project-administration/main/data/releases-master.yaml"
+    note: "5,110 行；metadata.last_updated 2026-12-03T01:01:11Z；由 Release Collector bot 的 PR（#374）审核合入"
+  - url: "https://raw.githubusercontent.com/camaraproject/project-administration/main/reports/all-releases.json"
+    note: "407 KB；55 仓 / 221 个 API 版本 / 唯一 API 名 80 个；成熟度 stable 41、rc 6、initial 174"
+
+# 已知坑（评估中实测撞过，不要再试错）
+citation_rules:
+  - "camaraproject.org 及其所有子路径（含 /wp-json/wp/v2/posts）一律 200 + 3,038 B Client Challenge"
+  - "CODEOWNERS 存在 ≠ 治理落地：93 个活仓中 30 个有 GOVERNANCE.MD，内容多为一行指针；MAINTAINERS.MD 是未填的 §name§ 模板"
+  - "PARTICIPANTS.MD 的 GitHub ID 列大量为空，不能当贡献者身份用"
+  - "api.github.com 未认证 60 次/小时，本轮评估已撞限流；脚本默认只用 raw. 通道"
