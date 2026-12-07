@@ -61,6 +61,11 @@ bash opensec-antar/source-sync.sh --sync 2>&1 | tail -3
 bash opensec-antar/source-sync.sh --verify 2>&1
 echo ""
 
+echo "########## PART 7: CAMARA Fund Governance (出资类别的席位与规则权重) ##########"
+bash camara-fund-governance/source-sync.sh --sync 2>&1 | tail -4
+bash camara-fund-governance/source-sync.sh --verify 2>&1
+echo ""
+
 echo "===== 采集完成 $(date '+%Y-%m-%d %H:%M %Z') ====="
 } >> "$OUT" 2>&1
 
