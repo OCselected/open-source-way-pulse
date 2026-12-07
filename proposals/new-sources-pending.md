@@ -1800,3 +1800,100 @@ OSAA 和 Tokenomics Foundation 虽未独立建管线，但以下信号值得通�
 4. **「星数增长 ≠ 质量信号」得到第二次实证**：`shirudo` 11-25 1,598★ → 12-01 **2,566★**（+61%，六天），星/关注比 **233:1**，而组织只有 3 个仓、**无 CODEOWNERS、无非 CI 产出的 tag**。判据（沿用 10-26 公司捐赠型开源规律）：**星/关注比 >200:1 时，星数只能证明推广，不能证明采用。**
 5. **「文档写了、发布没做」第三次出现**：`shirudo` 唯一的 release tag 是 `test-kernel-45212180772`（CI 产物，2026-11-23）；`opensec` 的公告 `CVE-2026-99362` 在 **11-19** 已发布，发现方叙述 **11-25** 才出现，而 CVE 记录 **11-28** 仍在被改（`dateUpdated`）。**同族症状：形式上的「已发布」与实质上的「可读」之间有 6–9 天缺口。**
 6. **Assisted-by 仍未进入内核文档（12-01 线索 2 的一手复核）**：`https://docs.kernel.org/process/submitting-patches.html` **200 / 69,594 B** 中 `Assisted-by` 出现 **0 次**，`Co-developed-by` **14 次**。即：**GitHub Search API 能在 `torvalds/linux` 上数出 1,873 条 `Assisted-by: Claude`，但官方提交规范至今不定义这个标签。**「可见 ≠ 可授权」确认成立，DCO 二十年来第一次需要重新定义。
+
+---
+
+# 新来源评估 2026-12-02 ~ 2026-12-08
+
+> 队列文件 7 份（12-02 … 12-08），全部为信号甄别与深度审查的每日追加。
+> 本段记录本轮提取的全部候选：P1 × 5、P2 × 2、排除 × 2。
+
+### P0（本轮落地）
+
+## 2026-12-08 — CAMARA Project（camaraproject/Governance）
+
+- 评级：**P0（第八个 P0，模块 `camara-fund-governance/`，commit `615e457` + `4a7c715`）**
+- 来源类型：LF 治理下的标准项目，其「章程 + 出资契约」构成两套独立可复核的席位规则
+- NIE 典型性：**A&R 4 / Williamson 4 / Ostrom 2 / North 2 / Coase 2**（≥3 轴典型，数据源全自动可达）
+- **评估中修正了队列的对象判断**：队列（12-05）推荐理由是「spec 合并权 + 治理董事会构成」。
+  实测两者不在同一层——合并权在 `CODEOWNERS`（技术层，Google 至今为 0），
+  席位权在 Fund Charter（出资层，Google 12-03 起为 1）。**真正可复核的是「出钱买席位」这条明码标价的兑换率。**
+- 落地内容：`camara-fund-governance/source-sync.sh`（三通道 sync + verify）、`registry.yaml`、
+  当日 4 份快照（名册 / 技术章程 / 出资契约 PDF / PDF 抽文本），并接入 `pulse-run-all.sh` PART 7。
+
+### P1（观察期）
+
+## 2026-12-04 — jcoffey.dev（Coffey Labs，《Open Source Theater》）
+- 评级：**P1**（队列「待确认」成立；本项目实测维持）
+- 来源类型：独立安全研究博客（个人 + 小实验室；作者自陈是竞品 fork，利益方向已披露）
+- NIE 典型性：**Coase 3**（许可声明与代码实际来源之间的产权错位）/ **A&R 3**（买家尽调时信息不对称是制度性的，不是个体疏忽）/ North 2 / Ostrom 1。约 2.5 轴。
+- 数据源状态：`https://jcoffey.dev/articles/open-source-theater/` 单篇可读。无 feed 通道实测（本轮未验 RSS），属「单篇爆款型」。
+- 为什么不升 P0：一篇可核查证据链 ≠ 一条制度数据流；其价值在**方法**（七步买家自查清单 + 年报/commit 归属/IETF 草案三源交叉），不在频次。
+- 升级触发：① 90 天内出现第 3 篇带一手证据链的同类调查 → 建定向检索；② 该七步清单被 OSPO/律所/基金正式引用（可核 URL）→ 升为「供应商尽调判据」专题。
+
+## 2026-12-05 — bexx.io（Beka Modebadze）
+- 评级：**P1**（队列「待确认」，本项目认同其谨慎度）
+- 来源类型：个人技术博客
+- NIE 典型性：**Coase 3**（Free-to-Try / Source-Available / Community-Governed 三分法＝明示产权光谱）/ Ostrom 2 / A&R 2。约 2 轴。
+- 数据源状态（2026-12-08 实测）：`https://bexx.io/` 200 / 22,237 B；`/index.xml` **404 / 179 B**（Hugo 但未开 RSS，或路径不同）；单篇 200 / 22,185 B。
+- 为什么停在 P1：**没有 feed 就没有增量**；三分法的判据价值已经被本栏吸收，不需要数据流。
+- 升级触发：出现 RSS/Atom 且能解析出 ≥3 篇不同主题 → 再评；或三分法被某个基金会正式采用为分类。
+
+## 2026-12-06 — about.scarf.sh（Scarf，LF 于 2026-12 收购其核心资产）
+- 评级：**P1**（「公司资产进入基金会」的一手现场，但产出为零）
+- 来源类型：公司官网（已转让）
+- NIE 典型性：**North 3**（资产与治理权同时转移，是制度变迁的最小完整样本）/ **Coase 3**（收养者数据许可条款变更 = 产权边界重划）/ Williamson 2 / Ostrom 1。约 2.5 轴。
+- 数据源状态（2026-12-08 实测）：`https://about.scarf.sh/` **200 / 31,929 B**（可读）；`scarf-sh/scarf` 主仓 **2021-06-10 起归档**，Apache-2.0，159★ —— 即「官网在、代码仓三年前就停了」。
+- 为什么不建管线：**它是一次事件，不是一条信源**。真正要追的是 LF 侧公告与仓库归属，而 LF 新闻 RSS 里 2026-11-19 至 12-07 共 10 条，**无 Scarf 条目**（12-03 那条是 CAMARA×Google）。上游 12-05 已记「Scarf 合作一事无一手来源」，本轮复核仍未找到。
+- 升级触发：① LF 官方新闻稿出现（标题含 Scarf）→ 立即重建事件时间线（新闻稿 vs 仓库迁移 vs 许可条款变更三源交叉）；② `github.com/linuxfoundation` 下出现接手仓 → 核资产转移范围。
+
+## 2026-12-06 — HeroDevs OSS Sustainability Fund（herodevs.com/sustainability-fund）
+- 评级：**P1**（「修复端投入」的对照基准）
+- 来源类型：公司专项基金章程
+- NIE 典型性：**Williamson 3**（企业资金 + 公共品产出 = 混合治理的定价问题）/ **Ostrom 3**（修复上游漏洞是典型公地，出资方指定用途＝边界规则由出资人写）/ A&R 3（谁定义「值得修」）。约 3 轴，但**产出是可变的**。
+- 数据源状态（2026-12-08 实测）：`https://www.herodevs.com/sustainability-fund` **200 / 254,086 B**，页面末次发布 2026-12-04；单页章程，无 feed、无资助台账。
+- 为什么不做 P0：3 轴成立，但**它没有可增量的台账**——只有一次性章程文本。与 bounty-ledger（有逐条定价反查）不同。
+- 升级触发：① 出现公开资助/修复台账（任何 `.json`/`.csv`/表格页）→ 与 `bounty-ledger/` 对读「谁为哪个漏洞付了多少钱」；② 与 LF Project Lightwell、Chainguard 出现同口径对照披露 → 做「修复端投入」三方案专题。
+
+## 2026-12-07 — `Vinay-Umrethe/heretic`（无授权接管的现场）
+- 评级：**P1**（标本价值高、作为信源不合格；队列判断正确）
+- 来源类型：一手档案（仓库 + issue），**不是发布源**
+- NIE 典型性：**Coase 4**（`fork:false, parent:null` 而提交哈希逐条相同 = 血缘标注被删、代码史完整保留）/ **North 3**（产权在作者消失后由谁落地）/ A&R 3（宣告即决议的成本不对称）。约 3 轴。
+- 数据源状态（队列 12-07 实测，本轮未重测）：`users/autocraft-bot` 类账号 404；该仓 issue #1 至 2026-12-07 仍 open（40 评论）；GOVERNANCE/CODEOWNERS 命中 0；非接管者合并 PR = 0。
+- 为什么不升级：**一个仓库不构成信源**。它的判据（三条归零指标）一条 `gh api` 就能取完，不需要管线。
+- 升级触发（起点 2026-11-28，到期 2027-02-28，三条任一变化即复测）：① issue #1 关闭；② 出现 GOVERNANCE/CODEOWNERS；③ 出现非接管者合并的 PR。
+
+### P2（记录备案）
+
+## 2026-12-07 — `hy.tencent.ai/research`（Hunyuan-Math 基准发布页）
+- 评级：**P2**（队列「待确认」→ 本项目下调为备案）
+- NIE 典型性：Coase 2（开放权重 ≠ 开放推理过程）/ North 1。**1 轴或以下。**
+- 数据源状态：发布页可读；无 feed。
+- 判据：**「大厂研究页」不是制度文本发布源**，与 11-28 的 Xu 组、11-29 的 zenodo Heander 组同型——研究组/研究页 ≠ 来源。
+- 升级触发：其基准（140 个未解问题、结构性免疫基准污染）被第三方独立复算 → 转成「基准污染」专题素材，仍不入池。
+
+## 2026-12-08 — `getartcraft.com` / GitHub org `storytold`（#305 的实测对象）
+- 评级：**P2**（队列自评正确：研究对象，不入来源池）
+- NIE 典型性：**Coase 3**（17 个应用仓两周内集中开出、合并动作只出现在 PR 时间线 = 合并权不在可审计面上）/ A&R 2。约 2 轴但**无数据流**。
+- 数据源状态（队列 12-08 实测）：`users/autocraft-bot` 404（GitHub App 账号）；17 仓 `.github/workflows/` 无触发合并的定义；org `is_verified: false`、93 repos、5 archived。
+- 判据：**被观察对象不是信源**（与 11-27 openshell、12-01 nvdriver 同判）。
+- 升级触发：出现 CODEOWNERS/GOVERNANCE（三个月观察窗口），或 `craft-pr-review-tool` 公开源码 → 届时做「合并权去哪儿了」专题。
+
+### 排除来源
+
+| 来源 | 原因 |
+|------|------|
+| 2026-12-02 队列 | ⏭️ 自报「无新来源」：arXiv × 2 + LF Research 报告 + HN/GitHub 直查，无新增可监控源。LF Research《State of Commercial Open Source 2026》属已监控来源产出，不入池 |
+| 2026-12-03 队列 | ⏭️ 自报「无新来源」：两条均为**已监控源的状态确认**（Zenodo / OTR Symposium 论文集由「待确认」转「活跃」；opensource.org/blog RSS 补注）。**注意**：zenodo.org 对本机 IP 段 403，`curl` 取记录页与 PDF 均失败，只能走 `web_extract` 通道——入池前须确认抓取路径 |
+| 2026-12-08 队列 | ⏭️ 自报「无新来源」：CrossRef/OpenAlex 命中的 *Computer Law & Security Review*、*JSS*、*IREF* 均为单篇授引，未达「2 篇以上论文引用」门槛。**但三条 DOI 已登记为本轮待取全文线索**（见下） |
+
+### 本轮制度信号（队列附带，非独立数据源）
+
+1. **「出资层与技术层分离」第一次拿到可复算的一手文本（CAMARA 本轮实测）**：Technical Charter 全文 `funding` / `membership fee` / `premier` 出现 **0 次**，TSC 12+3 席全部由选举产生；Fund Charter §2.b 却写死「Premier 成员可指派 1 名董事」。**同一个项目、同一天、两份章程，两套不相交的准入规则。** 判据：评价任何基金会项目的「中立性」，必须问「哪份文件在管席位」。
+2. **「参与 ≠ 会员」被写进组织法**：Fund Charter §4.b 允许任何组织提交 PR 把自己列为 non-member「participating organization」；§6.c 则规定会员权利不延伸到其成员/赞助者。**名册规模（491 个组织）与决策权规模（Premier 数 + General/10）之间没有函数关系。** 这与 11-25 shirudo 的「星数 ≠ 采用」同族：**所有可见的规模指标都要先问它是不是决策基数的分子。**
+3. **「宣布滞后于现场」第二次出现（12-03 CAMARA×Google）**：Christiaan Brand 于 **2026-10-14** 已进 PARTICIPANTS.MD，另两人 11-11、11-18 进名册，**12-03** 才发新闻稿宣布「Google 加入为 Premier Member 并入董事会」；而截至 12-08，Google 仍未进入任何 `CODEOWNERS` 默认名单。**公布时刻是最晚的那个动作，最早的动作发生在名册里、无人公布。** 与 12-01 opensec（公告 11-19 / 叙述 11-25 / 记录 11-28 仍在改）同型。
+4. **「CODEOWNERS 存在 ≠ 治理落地」第四次实证（CAMARA 93 个活仓抽查 32）**：32 个抽样仓 **全部有 CODEOWNERS**，30 个有 GOVERNANCE.MD，27 个有 MAINTAINERS.MD；但 `project-administration/GOVERNANCE.MD` 全文只有一句「本仓遵循 Governance 仓的规则」，`MAINTAINERS.MD` 是未填的 `§company§ | §name§ | §github_username§` 模板。**文件的存在率是 96%，内容的实指率接近 0。** 判据：治理成熟度不能数文件，要读文件。
+5. **「入口判断错 → 报不可得」第五轮 +6 例，并补上第四种失败形态：整站挑战 + 部分通道可用。** ① `camaraproject.org` 及其**所有**子路径（`/feed/`、`/rss.xml`、`/sitemap.xml`、`/wp-json/*`）一律 **200 + 3,038 B `Client Challenge`**；② 但 `raw.githubusercontent.com/camaraproject/...` 完全不受限 —— **同一个项目，网页全封、代码全开**；③ `r.jina.ai/https://camaraproject.org/` 本次 **403 / 134 B**（与 11-30 opensec 走通的同一代理，对本站被拒），说明**代理通道不是万能钥匙，要逐站验**；④ `bexx.io/index.xml` **404 / 179 B**（Hugo 站但未开 RSS）；⑤ `ofta.io`、`opensec.in` 的早期失败形态继续成立。**固化判据（补一条）：当目标项目是「代码托管 + 官网双轨」时，先试 `raw.githubusercontent.com`，再试官网——顺序反了会白撞 Cloudflare。**
+6. **「作者实体 / 研究页 ≠ 来源」累计第四次**（11-28 Xu 组、11-29 zenodo Heander 组、12-07 Tencent 研究页、12-08 storytold）：**判据收敛为一句——它有没有一个随时间变化的、可机读的制度对象？** 没有，就只是素材。
+7. **三条待取全文线索（期刊层，本轮不入池）**：Tridgell, *Computer Law & Security Review* 63:106384（`10.1016/j.clsr.2026.106384`，UN 全系统 FOSS 治理）；Linåker & Muto, *JSS* 242:113031（`10.1016/j.jss.2026.113031`，16 国 13 指标）；He/Li/Wang, *IREF* 112:105881（`10.1016/j.iref.2026.105881`，EV 专利开放）。**审查重点**：UN 篇的「immunities and privileges」是否有条约原文可核；13 指标里「主权」与「互操作性」是否被合并计分；EV 篇是否把专利池开放与 FOSS 混用同一术语。
+8. **LF press RSS 作为一手口径通道成立（本轮实测）**：`https://www.linuxfoundation.org/press/rss.xml` **200 / 30,701 B / 10 items**，`pubDate` 真实（12-07 × 4、12-03 × 2 …），标题不截断。**上游 12-05 提出把已监控 #1 的取数路径从 news.google.com 聚合改到该 RSS——本轮复核支持这个变更**（属 `sources/monitored-sources.md` 管辖，本 job 未擅动，留待适兕确认）。
