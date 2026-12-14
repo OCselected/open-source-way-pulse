@@ -1897,3 +1897,72 @@ OSAA 和 Tokenomics Foundation 虽未独立建管线，但以下信号值得通�
 6. **「作者实体 / 研究页 ≠ 来源」累计第四次**（11-28 Xu 组、11-29 zenodo Heander 组、12-07 Tencent 研究页、12-08 storytold）：**判据收敛为一句——它有没有一个随时间变化的、可机读的制度对象？** 没有，就只是素材。
 7. **三条待取全文线索（期刊层，本轮不入池）**：Tridgell, *Computer Law & Security Review* 63:106384（`10.1016/j.clsr.2026.106384`，UN 全系统 FOSS 治理）；Linåker & Muto, *JSS* 242:113031（`10.1016/j.jss.2026.113031`，16 国 13 指标）；He/Li/Wang, *IREF* 112:105881（`10.1016/j.iref.2026.105881`，EV 专利开放）。**审查重点**：UN 篇的「immunities and privileges」是否有条约原文可核；13 指标里「主权」与「互操作性」是否被合并计分；EV 篇是否把专利池开放与 FOSS 混用同一术语。
 8. **LF press RSS 作为一手口径通道成立（本轮实测）**：`https://www.linuxfoundation.org/press/rss.xml` **200 / 30,701 B / 10 items**，`pubDate` 真实（12-07 × 4、12-03 × 2 …），标题不截断。**上游 12-05 提出把已监控 #1 的取数路径从 news.google.com 聚合改到该 RSS——本轮复核支持这个变更**（属 `sources/monitored-sources.md` 管辖，本 job 未擅动，留待适兕确认）。
+
+## 新来源评估 — 2026-12-09 ~ 2026-12-15 队列（P0 ×0 / P1 ×3 / P2 ×0 / 排除 ×4）
+
+> 队列文件 7 份（12-09 … 12-15），其中 12-09 / 12-10 / 12-11 / 12-15 队列自报「无新来源」或只列「评估但未入池」的站点。
+> 实际提取候选 **3 个**：`hyperknot.com` / `REPBA`（OJS 期刊）/ `Research ICT Africa`。
+> 本轮**无 P0**（三个候选均未达「≥3 轴 + 数据源可自动化 + 与现有池互补」三条全中）。
+> 所有 URL 于 2026-12-15 04:30–05:10 CST 实测，读数为一手 curl。
+
+### 排除 / 不入池来源（2026-12-09 ~ 2026-12-15）
+
+| 来源 | 原因 |
+|------|------|
+| 2026-12-09 队列 | ⏭️ 自报无新来源：命中的 SD Times / Eclipse Foundation / Linux Foundation / HPCwire AIwire / Unite.AI 均在既有监测池；`ReviewDebtZero` 为人/仓非来源型站点 |
+| 2026-12-10 队列 | ⏭️ 自报两条候选均为「研究对象非来源型站点」。**但队列附带的 `spacelinux.org` / Velox 治理文档已被 `sources/monitored-sources.md` #52 收录（cronjob 仓 commit `ad0f15f`，2026-12-10）** → 不重复写，本 job 不登记第二遍 |
+| 2026-12-11 队列 | ⏭️ `ospo.apache.org` / `fosswire.org` / `techupscale.com` / `approachableopensource.com` 全部不入池（已在上游同判：研究对象/二手再述）。ASF OSPO 章程的一手核验留作「值得追踪的机构档案」 |
+| 2026-12-15 队列 | ⏭️ 自报无新来源：三条 `opensearch-project/technical-steering` / The New Stack / diginomica 均已在既有监测池或已列「待人工确认」 |
+
+### P1（观察期）
+
+## 2026-12-12 — hyperknot.com（Zsolt Ero，OpenFreeMap 作者）
+
+- 评级：**P1**（队列标「待人工确认」；本轮实测：feed 存在但**产能为零**，维持 P1 不上 P0）
+- 来源类型：维护者个人博客（Astro 站，**有 RSS**，非「单篇爆款」）
+- NIE 典型性：**A&R 3**（捐赠平台对维护者的支付链条上存在**维护者完全不可见的会计处理**：组织捐赠 $1,000 → 只到账 $60「手续费」、个人捐赠 fee 0% → 到账 $0，被复算出来的是「信息不对称的位置」，不是「平台失误」）/ **Williamson 2**（平台-维护者之间的**准科层**关系：Sponsors 是唯一通道，且**无法给捐赠者发消息**——通道所有权在平台）/ Coase 2（赞助关系的产权边界：捐赠款归谁、手续费怎么算）。约 2.5 轴。
+- 数据源状态（2026-12-15 实测）：
+  - ✅ 首页 `https://hyperknot.com/` **200 / 11,593 B**；`/blog/rss.xml` **200 / 238,138 B / 14 items**
+  - ⚠️ **feed 只有 14 条，最新 2026-12-10，次新 2025-08-09** —— **一年半里 1 篇**。`hyperknot.com` 不是一条持续信源，是一个「偶发爆款」维护者
+  - ✅ 单篇 `https://hyperknot.com/blog/github-sponsors-fee-bug/` **200 / 16,807 B**，正文可读（5,444 字，含 GitHub Sponsors 交易导出表原样转贴、两类捐赠者收据原文、6% 费率反算）
+  - ⚠️ 无 `/index.xml`、`/feed.xml`、`/atom.xml`（全 404）—— 正确路径是 `/blog/rss.xml`（**踩坑：Astro 站的 feed 在 blog 子路径下，先探首页 `href` 才是正路**）
+- 为什么不升 P0：**数据源可自动化但产能为零**（14 条 / 5 年）。上一次类似判例是 12-05 bexx.io（无 feed）→ 这次「有 feed 也没增量」，判据部分相同。其价值在**方法**（GitHub Sponsors 交易导出表 + 捐赠者收据 + 费率反算 = 「维护者侧可核验性」的可复算样本），不在频次。
+- 升级触发：① 90 天内出现第 3 篇带一手交易导出/收据复算的同类调查 → 升 P0；② GitHub Sponsors 的「audit all past payments」出独立审计结论（GitHub 12-10 自述 <20 位维护者受影响，**无法用被审查方统计验证**，见 12-12 线索 4）→ 届时做「平台支付的可审计性」专题。
+- 本条与既有 `bounty-ledger/` 的分工：bounty-ledger 测「公开的定价台账」，本条测「**平台内部流水对维护者不可见**」——是同一个「钱的可见性」命题在另一层的样本。
+
+## 2026-12-13 — Revista de Economía Política de Buenos Aires（REPBA，UBA 经济与商学院）
+
+- 评级：**P1**（队列保留意见「区域性期刊、非开源专门刊物」成立；数据源**在**但产能是「期」不是「日」）
+- 来源类型：开放获取学术期刊（OJS 平台，西/英/葡三语摘要）
+- NIE 典型性：**Ostrom 3**（公地/公共品/开放知识的治理在拉美社群的入口；本期 33 期论文即 Arza 等《¿Cuán abierta es la IA "abierta"?》用四指标测 HF 模型开放度）/ **North 2**（期刊作为「规则论证传播通道」，与 preprint-mirror 的通道问题是同层，只是换一层阵地）/ A&R 2（谁是供给者、谁是消费者：开放 AI 的「开放」由谁定义）。约 2 轴。
+- 数据源状态（2026-12-15 实测）：
+  - ✅ `https://ojs.economicas.uba.ar/REPBA/gateway/plugin/WebFeedGatewayPlugin/rss2` **200 / 33,425 B / 13 items**（最新 2026-12-01，整期同日发布）
+  - ✅ 文章页 `article/view/3740` **200 / 74,429 B**，含完整 `citation_*` meta（作者 4 人、卷 20、期 33、页 1–38、DOI `10.56503/repba.Nro.33(2026)/3740`、ISSN 1853-1350）
+  - ✅ PDF `article/download/3740/5221` **200 / 1,318,419 B / application/pdf**（可下载、可抽文本）
+  - ⚠️ **OAI 与 OJS API 均 403**（`/oai?verb=Identify` 403/9 B、`/api/v1/submissions` 403/109 B）—— 只能走 `article/view` 页 + `citation_*` meta，或 RSS；**不要指望 OAI-PMH**（与 12-03 zenodo 403 同类坑）
+  - ⚠️ **产能是「一期一采」，不是日更**：13 items 全挂 2026-12-01 同一日期。按「可监测性」判据 → 观察期，不做管线
+- 为什么不升 P0：**journal ≠ 信源流**；与既有 `preprint-mirror/`（Research Square × SSRN）通道的问题是**同一层**（「规则论证在评议前的传播通道」），差别只在阵地（预印本 vs OA 期刊）。同一命题不需要第二个数据源——与 11-24 gitlab.osti.gov 判例同型（「同一判断不用两个源」）。
+- 升级触发：① 该刊出现**系统性**（非单篇）的开放技术/制度经济学专栏 → 与 Research Policy(#58) / R&G(#67) 做「期刊层通道对照」；② 若它成为「拉美开源/开放 AI 制度分析」的唯一出口（连续 3 期有相关论文）→ 升 P0，走 citation meta 抽取（本页结构已核）。
+
+## 2026-12-14 — Research ICT Africa（非洲 ICT 政策研究机构）
+
+- 评级：**P1**（队列「置信度中高，待人工确认」；本轮实测 RSS 可达但**产出频率低**）
+- 来源类型：政策研究智库（非洲，非欧美非中国，第三种制度参照系）
+- NIE 典型性：**Ostrom 3**（非洲数字公地与公共基础设施的治理实证；含 47 KII + 9 FGD 权力结构分析）/ **A&R 3**（「参与阶梯」Arnstein 1969 / 认识不义 Fricker——**谁被排除在制定过程外**的量化）/ North 2（数字主权与战略互依的变迁）。约 2.5 轴。
+- 数据源状态（2026-12-15 实测）：
+  - ✅ 站点 **200 / 187,637 B**；`/feed/` 与 `/feed` **200 / 114,114 B / 9 items**（最新 2026-12-02，覆盖 2026-09-18 → 12-02）
+  - ✅ item 结构完整：`title` + `link` + `dc:creator` + `pubDate` + `category` 多标签（News / After Access / Digital public infrastructure / Internet Governance Forum …）——**分类标签可作筛选维度**，比很多 feed 好
+  - ⚠️ 9 items / 2.5 个月 ≈ 每月 3–4 条，**且多为会议/活动报道**（IGF、AfIGF、FIFAfrica）而非逐篇研究产出；研究产出走 site 的「Research outputs」页，不在 feed 里
+- 为什么不升 P0：**产出频率低 + feed 内容偏活动报道**；其价值是「第三条参照系」，需要的是**定向取**某个议题（如 #319 的引用链），不是一条日更流。与 12-05 bexx.io 同判：没有增量就不建管线。
+- 升级触发：① feed 出现**研究论文/报告**条目（当前只有 News）→ 重评，可能升 P0；② 出现 ≥3 篇可复算的公共指标数据（如「参与阶梯」打分量表）→ 做「数字主权指标」专题素材。
+- 与现有池的关系：无重复（全库无 researchictafrica 命中）。它是 #63 CNAS（英文政策侧）之外的**非洲侧**补位——政策侧的「非欧美非中」参照系。
+
+### 本轮制度信号（队列附带，非独立数据源）
+
+1. **「平台支付链条上的信息不对称」第一次有维护者侧的可复算证据（12-12 hyperknot）**：GitHub Sponsors 把**组织捐赠的 6% 手续费算成到账金额**（$1,000 捐 → $60 到账）、**个人捐赠 fee=0% → 到账 $0**，捐赠者被收全额 $1,060。**这不是「平台 bug」这种个体叙事——是「赞助款归谁」在平台侧缺乏**对账义务**的结构，而维护者**连给捐赠者发消息的通道都没有**。判据：任何「平台托管捐赠」的治理设计，必须问「维护者能不能独立对账、能不能触达捐赠者」。
+2. **「有 feed 也不等于有增量」第五例（hyperknot 14 items / 5 年）**：与 12-05 bexx.io（无 feed）、12-03 zenodo 403 同族但换了一面—— **feed 的「是否有」和「是否涨」是两个问题**。判据：P0 落地前必须看**时间序列跨度**（newest 与次新日期之差），只看「今天能不能 200」会把五年一更的博客当成日常信源。
+3. **Astro 站 feed 埋点：feed 在子路径不在根**（hyperknot）：`/blog/rss.xml`，根 `/index.xml` 等全 404。**正路：抓首页 HTML 的 `<link rel=alternate>`/`href` 找 feed，而不是猜路径**——与 11-24 起的「入口判断错 → 报不可得」教训同一族（第 10 例）。
+4. **OJS 平台：OAI/API 403 + `article/view` 页 `citation_*` meta 可用**（REPBA）：① `/oai?verb=Identify` 403 / 9 B、`/api/v1/submissions` 403 / 109 B；② 文章页 meta 含 `citation_author/journal_title/issn/volume/issue/firstpage/lastpage/doi/pdf_url` 完整。**判据：学术期刊站优先试「文章页 meta」，别先撞 OAI-PMH。** 期刊层通道继续用 Crossref 做增量（11-24 已有判据）。
+5. **「区域 / 第三方参照系」第二次出现，且这次不在欧美中三地**（Research ICT Africa，非洲）：与 #63 CNAS（英文政策侧）构成「政策侧的两翼」。**判据：NIE 的「制度多样性」需要的是**非欧美非中**的样本，而不是又一个欧美智库**——本库此前的国际来源几乎全是 LF/ASF/英美德日，非洲侧只有这一条。
+6. **队列「无新来源」的连续判定本身是信号（12-09 … 12-15 共 4 天）**：上游「来源发现」板块已连续多日无新增 → 与 12-11 线索 4 同题（**来源池只进不出**）。本 job 按约定不推定漏报；若上游 prompt 该步骤被静默删掉，需回查——**本轮仍未查（留待适兕定）**。
+7. **Velox / spacelinux 已被 monitored-sources.md 收录（#52 + cronjob 仓 ad0f15f），本 job 不重复登记**：这是「cronjob 仓的 monitored-sources.md」与「pulse 仓的 registry.yaml」**两条登记面并存**的第一个明确交叉——判据：本 job 的落盘面是 `pulse/`（registry.yaml + scripts），**monitored-sources.md 是上游 news 监测池的表，两者不要混写**（避免重复落地）。
