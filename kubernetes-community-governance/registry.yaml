@@ -1,0 +1,146 @@
+# Project Pulse v2 — Kubernetes Community Governance（治理文本的修订速率 vs 组织名册的可删性）
+# 第九个 P0。前八个 P0 的数据对象依次是：
+#   测量行为（oss-scanner / osv-origins）、制度文本本体（ai-policy-registry）、
+#   规则被编译成 CI（vouch-registry）、价格（bounty-ledger）、
+#   产权释出形式（release-regime）、版本化文本的修改权（llvm-discourse）、
+#   发现能力的制度不对称（opensec-antar）、出资类别的席位权重（camara-fund-governance）。
+# 本模块换的层是「**惩罚条款被写进文本后，配套的分歧解决机制有没有跟着写**」：
+#   kubernetes/community 的 AI Guidance（2026-11-16 立节 → 12-03 扩范围 →
+#   12-14 加「repeated violations may result in loss of access to the Kubernetes
+#   GitHub organizations」）是一份**逐次可查的三期增量订正**，
+#   而同一项目的 community-membership.md 只对「不活跃」写明了移除与复通路径
+#   （12 个月无贡献 → DevStats 计量 → 可开 issue 恢复），
+#   **对「违规」没有对应的申诉/复检条款**。
+#   本模块把「规则文本的修订序列」与「org 名册的增减序列」放在同一张时间轴上，
+#   使「罚则写下来了，救济通道有没有跟着长出来」成为可计数的判断。
+#
+# 与 k8s-election/ 的分工：k8s-election 测「贡献者 → 治理席位的转换」的可复算性
+#   （选票 + Elekto 算法）；本模块测「贡献者 → 组织成员资格」的进出边界。
+#   两者共用 kubernetes/community 这一个仓，但取的是不同的对象：选举目录 vs 治理文本 + org 名册。
+# 与 ai-policy-registry/ 的分工：ai-policy-registry 做横向普查（哪些项目有政策文件）；
+#   本模块做单一项目的**纵向文本修订史**（同一份 contributing.md 的三期改动 + 名册对账）。
+#   横向普查回答「有没有」，纵向修订史回答「罚则写下之后长出了什么」。
+#
+# 立项依据（2026-12-22 新来源评估，队列 12-22 建议「追加到监控池，留待确认」）：
+#   队列推荐理由是「治理变更的 git 历史最完整的大项目样本之一」。
+#   评估结论：可复核的三期订正序列成立（本轮独立复现：commit 518b76d9 / 33d9c7d9，
+#   PR #9296 / #9262，merged_by=kubernetes-prow[bot]）；
+#   但真正的可复核对象不是「改了几次」，而是「罚则与救济的对称性」——
+#   故按此定名与设计。
+
+source: governance-docs+org-roster
+provider: github-raw+github-api
+base_url: "https://github.com/kubernetes/community"
+data_dir: data/kubernetes-community-governance
+rate_limit: "api.github.com 未认证 60/h；gh CLI token 可用时走 Bearer（脚本自动探测）。raw. 通道无限制，优先用"
+sync_script: kubernetes-community-governance/source-sync.sh
+
+# 数据源（2026-12-22 04:30-05:10 CST 实测，读数为一手 curl）
+endpoints:
+  - url: "https://raw.githubusercontent.com/kubernetes/community/master/contributors/guide/contributing.md"
+    name: "贡献者指南（AI Guidance 所在文本）"
+    status: ok
+    note: "200 / 12,126 B；`## AI Guidance` 在 L140 起；末段 L166-167 为罚则句（loss of access to the Kubernetes GitHub organizations）"
+    trap: "默认分支是 main，但 raw 的 master 路径同样 200（历史兼容）——脚本用 HEAD 跟随默认分支，不要 hardcode"
+  - url: "https://raw.githubusercontent.com/kubernetes/community/master/contributors/guide/pull-requests.md"
+    name: "PR 指南（AI Guidance 的指针页）"
+    status: ok
+    note: "200 / 41,694 B；L628 `## AI Guidance` 只有一句指针回 contributing.md，本文件不承载罚则"
+  - url: "https://raw.githubusercontent.com/kubernetes/community/master/community-membership.md"
+    name: "社区成员资格（唯一写明移除与复通路径的文本）"
+    status: ok
+    note: "200 / 13,673 B；L208 `## Inactive members`：12 个月无贡献 → 由 CNCF DevStats 计量 → 移出 Kubernetes GitHub Organizations；L233 写明「may open an issue to quickly be re-instated」"
+    trap: "这份文本只对『不活跃』给了救济路径（开 issue 恢复），对『违规』没有任何对应段落——**罚则与救济的不对称就在这两份文件之间**"
+  - url: "https://raw.githubusercontent.com/kubernetes/community/master/github-management/github-moderation.md"
+    name: "GitHub 审核政策（罚则的执行层文本）"
+    status: ok
+    note: "200 / 4,939 B；`## Spam, Automation, and Bad-Faith Contributions` 列五级处置：PR closure / Issue locking / Participation restriction / Escalation to organization-level moderation / Account banning；`## Quality and Engineering Standards` 判据为「cannot meaningfully respond to review」等四条"
+    trap: "该文本最早提交 2026-03-02（5cca6b31，作者 arnab-logs），早于 AI Guidance 立节（11-16）——**执行层先于文本层存在**，引用「何时开始管」不能只看 contributing.md"
+  - url: "https://raw.githubusercontent.com/kubernetes/community/master/communication/moderation.md"
+    name: "社区审核与升级程序"
+    status: ok
+    note: "200 / 13,204 B；`## Violations` 明确最终权威在 Code of Conduct Committee（『final authority regarding escalated moderation matters』），升级链 moderators → OWNERS → CoC Committee → Steering Committee；全文 grep 不到 `appeal`（复核用）"
+  - url: "https://api.github.com/repos/kubernetes/community/commits?path=contributors/guide/contributing.md&per_page=100"
+    name: "治理文本的提交历史（AI Guidance 三期订正）"
+    status: ok
+    note: "2026-12-22 实测：path 过滤后共 15 次提交，2020-01-28 → 2026-12-14；最新两次就是 33d9c7d9（2026-11-16 elmiko 立节）与 518b76d9（2026-12-14 neolit123 加罚则）"
+    trap: "**不要用 commits?path=... 的空结果当「没有改动」**——该仓历史上路径改名过；判断三期订正必须取 raw 正文 + 按 sha 逐次对比"
+  - url: "https://api.github.com/repos/kubernetes/org/commits?path=config/kubernetes/org.yaml&per_page=100"
+    name: "org 名册的提交历史（进出名册的逐次事件）"
+    status: ok
+    note: "2026-12-22 实测：最近 100 次提交（2026-10-13 → 12-18）中 add-ish 70 次、remove-ish 13 次；message 可机读（`add X to ...` / `remove X from ...`）"
+    trap: "**名册变更走 peribolos 声明式配置**（kubernetes/org 仓）—— 名册的唯一真源是 `config/kubernetes/org.yaml`，不是 GitHub org 的 public_members API（后者只是执行结果）"
+  - url: "https://api.github.com/repos/kubernetes/community/pulls/9296"
+    name: "罚则 PR（#9296）"
+    status: ok
+    note: "2026-12-22 实测：user=neolit123、created 2026-12-14T13:51:43Z、merged 19:26:25Z、merged_by=kubernetes-prow[bot]、正文附 kubernetes.slack.com 讨论链接；7 条评论（2026-12-14）含 Steering 成员的 lgtm 与 `github-moderation.md#quality-and-engineering-standards` 的指引"
+  - url: "https://api.github.com/repos/kubernetes/community/pulls/9262"
+    name: "扩范围 PR（#9262）"
+    status: ok
+    note: "2026-12-22 实测：user=elmiko、created 2026-11-16T20:41:48Z、merged 2026-12-03T13:53:22Z、merged_by=kubernetes-prow[bot]"
+  - url: "https://api.github.com/repos/kubernetes/community/contents/contributors/guide/OWNERS"
+    name: "contributing.md 的 OWNERS（谁拥有这份文本的修改权）"
+    status: ok
+    note: "200 / 217 B；approvers 只有 mrbobbytables 一人；emeritus_approvers: castrojo / guineveresaenger / parispittman"
+    trap: "**OWNERS 的最后一次改动是 2022-11-01**（86a9a7a2 parispittman）—— 文本在 2026 年改了两次，但「谁有权改」的名单四年未动"
+
+# 增量口径：本模块的产出是三个数 + 一条文本修订序列
+increment:
+  state: "contributing.md 的 commit sha 序列 + org.yaml 的 add/remove message 序列"
+  metrics:
+    ai_guidance_revisions: "contributing.md 含 AI Guidance 的 commit 数（2026-12-22 = 2 次新增内容 + 1 次扩范围 PR）；判据 = 同一文本上 AI 条款的增量次数"
+    rule_to_remedy_gap: "罚则条款出现日 − 最近一次救济条款出现日（当前 = 0：community-membership.md 的 inactive 救济写于 2015-2018 之间，违规救济条款不存在）"
+    roster_move_ratio: "近 100 次 org.yaml 提交里 remove / add（2026-12-22 = 13/70 ≈ 0.19）"
+    text_owner_last_change: "contributing.md 的 OWNERS 最后一次改动日（2022-11-01）"
+  judgement: "roster_move_ratio 下降 + ai_guidance 修订继续 = 入口在收紧、名册在增厚；rule_to_remedy_gap 归零日 = 救济机制落地日"
+
+# 已知关键读数（引用前核对原文，不用媒体转述）
+known_readings:
+  - date: "2026-11-16"
+    reading: "AI Guidance 首次立节（33d9c7d9，作者 elmiko，PR #9262，merged_by=kubernetes-prow[bot]，MERGE 于 2026-12-03T13:53:22Z）—— 立节与合并相隔 17 天"
+    source: "kubernetes/community contributors/guide/contributing.md commit 33d9c7d9"
+  - date: "2026-12-03"
+    reading: "PR #9262 扩范围（merge 日 = 2026-12-03）—— 本期文本已含「listing AI tooling as a co-author … is not allowed」「Large AI generated PRs and AI generated commit messages are not allowed」「Do not leave the first review of AI generated changes to the reviewers」"
+    source: "kubernetes/community pull #9262"
+  - date: "2026-12-14"
+    reading: "PR #9296 加罚则（518b76d9，作者 neolit123，merged 19:26:25Z，merged_by=kubernetes-prow[bot]）—— 「Repeated violations may result in loss of access to the Kubernetes GitHub organizations.」；PR 正文只引一条 kubernetes.slack.com 讨论链接（C01672LSZL0/p1797017222466119）"
+    source: "kubernetes/community pull #9296 + commit 518b76d9"
+  - date: "2026-12-22"
+    reading: "contributing.md 全文只有 L167 一处 loss of access，**没有一条写出申诉路径**；而 community-membership.md L233 对不活跃成员写了「may open an issue to quickly be re-instated」——同一项目，两种被移出名册的方式，只有一种有救济"
+    source: "contributing.md L140-167 / community-membership.md L208-233"
+  - date: "2026-12-22"
+    reading: "org 名册的增减可计数：近 100 次 org.yaml 提交（2026-10-13→12-18）里 add-ish 70、remove-ish 13；同期能查到的移除 commit 有 0015a8ea（Remove jmdeal）/ 4e906a65（remove k8s-release-robot，06 小时内被 d765fe65 Revert）等"
+    source: "kubernetes/org commits?path=config/kubernetes/org.yaml"
+  - date: "2026-12-22"
+    reading: "org 名册 1,533 行 members（config/kubernetes/org.yaml，27,355 B），admins 10 个（含 thelinuxfoundation 与三个 bot）"
+    source: "kubernetes/org config/kubernetes/org.yaml"
+  - date: "2026-12-22"
+    reading: "贡献者指南 OWNERS：approvers = mrbobbytables（1 人），emeritus_approvers = castrojo / guineveresaenger / parispittman；最后一次改动 2022-11-01（86a9a7a2）"
+    source: "contributors/guide/OWNERS commit history"
+
+# 已知坑（评估中实测撞过，不要再试错）
+citation_rules:
+  - "**merged_by 对治理合并不可用**：PR #9296 / #9262 的 merged_by 都是 kubernetes-prow[bot] —— 「谁批准了这条规则」要从 reviews/comments 里读（本条 PR 里 Priyankasaggu11929 以 steering 身份 lgtm、katcosgrove /hold + lgtm、janetkuo 批准），不是从 merged_by 读"
+  - "**「罚则文本出现」≠「执行记录出现」**：grep 全库找不到一条「因违反 AI 政策被移出 org」的公开记录（kubernetes/org 的 membership issue 全是 REQUEST: New membership）；判据是「罚则是否被引用执行」而非「罚则是否被写下」"
+  - "**两个『移除』的通道不同**：不活跃移除走 community-membership.md（有 re-instate 条款），违规移除走 github-moderation.md（无救济条款）——任何统计「被移出 org 的人数」的分析必须区分这两条通道"
+  - "kubernetes/org 的 public_members API 不等于名册：peribolos 的真源是 config/*/org.yaml；API 只反映执行结果，且分页"
+  - "kubernetes/community 的默认分支已改为 main，但 raw 的 master 路径仍可 200 —— 写脚本一律用仓库 API 探测默认分支，不要照抄 URL"
+  - "contributing.md 的 AI Guidance 条款在**两份文件**里只存在一份（pull-requests.md 只有指针），引用「K8s 的 AI 政策原文」必须指 contributing.md"
+
+# 待监控信号（下一轮复测）
+signals_to_monitor:
+  - "「违规移除」是否出现第一条可追溯记录（kubernetes/org 的 issue/commit 里出现 remove 原因 = AI 政策）—— 罚则从文本变成执法"
+  - "github-moderation.md 或 contributing.md 是否补上申诉/复检条款（rule_to_remedy_gap 归零）"
+  - "AI Guidance 是否出现第四期改动（三期 = 立节 → 扩范围 → 罚则）"
+  - "contributing.md 的 OWNERS 是否更新（自 2022-11-01 以来 4 年未动）—— 治理文本的可修订人数是不是一个跨项目可比的指标"
+  - "同一段文本的 AI co-author 规则在 vLLM（2026-12-21 PR 正文自陈 Claude Code，Co-Authored-By: Claude Opus 5）与 K8s（明令禁止）之间是否出现第三种答案"
+
+# 优先级
+priority: "P0"
+rationale: >
+  四轴典型（North 5：规则文本的三期增量订正逐次可查 / Ostrom 4：罚则配不配救济 =
+  边界规则与冲突解决机制的对称性 / A&R 4：loss of access 的裁量权归属与无申诉 = 汲取性倾向 /
+  Williamson 4：执行层（moderation.md）先于文本层（contributing.md）存在，
+  两层的时序本身就是混合治理的证据）。
+  数据源全部公开可复算（raw.githubusercontent + GitHub API 两条通道，零 Cloudflare），
+  与现有池互补：k8s-election 测席位转换，本模块测成员资格的进出边界。

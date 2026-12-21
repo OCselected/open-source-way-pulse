@@ -66,6 +66,11 @@ bash camara-fund-governance/source-sync.sh --sync 2>&1 | tail -4
 bash camara-fund-governance/source-sync.sh --verify 2>&1
 echo ""
 
+echo "########## PART 8: Kubernetes Community Governance (罚则 vs 救济的对称性) ##########"
+bash kubernetes-community-governance/source-sync.sh --sync 2>&1 | tail -4
+bash kubernetes-community-governance/source-sync.sh --verify 2>&1
+echo ""
+
 echo "===== 采集完成 $(date '+%Y-%m-%d %H:%M %Z') ====="
 } >> "$OUT" 2>&1
 

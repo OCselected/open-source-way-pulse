@@ -1,0 +1,1845 @@
+admins:
+- cblecker
+- jasonbraganza
+- k8s-ci-robot
+- k8s-github-robot
+- MadhavJivrajani
+- mrbobbytables
+- nikhita
+- palnabarun
+- Priyankasaggu11929
+- thelinuxfoundation
+billing_email: github@kubernetes.io
+default_repository_permission: read
+description: Production-Grade Container Scheduling and Management
+has_organization_projects: true
+has_repository_projects: true
+members:
+- 08volt
+- 0xMH
+- 12345lcr
+- 196Ikuchil
+- "249043822"
+- 44past4
+- 4rivappa
+- 88abb
+- a-hilaly
+- a-mccarthy
+- a7i
+- aakankshabhende
+- aanm
+- aaron-prindle
+- aauren
+- abdelrahman882
+- abdurrehman107
+- Abirdcfly
+- abursavich
+- achandrasekar
+- acurtiz
+- Adarsh-verma-14
+- adilGhaffarDev
+- adinilfeld
+- aditigupta96
+- aditya-shantanu
+- adityasamant25
+- AdminTurnedDevOps
+- adowair
+- adriananeci
+- adrianchiris
+- adrianmoisey
+- adrianreber
+- afbjorklund
+- afirth
+- ah8ad3
+- ahg-g
+- ahmedtd
+- ahmetb
+- ahrtr
+- aibarbetta
+- aimuz
+- aj11anuj
+- ajaysundark
+- akankshapanse
+- akhilerm
+- AkihiroSuda
+- akutz
+- alaypatel07
+- alculquicondor
+- aledbf
+- aleksandra-malinowska
+- aleskandro
+- alexander-demicev
+- alexanderConstantinescu
+- alexeldeib
+- AlexNPavel
+- alexzielenski
+- aliceco01
+- alien1403
+- alimaazamat
+- alvaroaleman
+- amacaskill
+- aman4433
+- AmarNathChary
+- ambiknai
+- ameukam
+- amritansh1502
+- Amulyam24
+- amy
+- anahas-redhat
+- AnaMMedina21
+- AndiDog
+- AndrewMitchell25
+- AndrewSirenko
+- andrewsykim
+- andreyvelich
+- Andygol
+- andyxning
+- andyzhangx
+- anguslees
+- ania-borowiec
+- aniruddha2000
+- AnishShah
+- Ankitasw
+- annasong20
+- anndono
+- anshuman-agarwala
+- AnshumanTripathi
+- ant31
+- antcybersec
+- antekjb
+- anyulled
+- aoi1
+- aojea
+- aoxn
+- apelisse
+- apricote
+- apullo777
+- arahamad
+- aramase
+- ArangoGutierrez
+- aravindhp
+- ardaguclu
+- Argh4k
+- Arhell
+- ariscahyadi
+- ArkaSaha30
+- arnab-logs
+- aroradaman
+- arshadd-b
+- arujjval
+- arunmk
+- arvindbr8
+- ArvindParekh
+- aryan9600
+- asa3311
+- asem-hamid
+- ash2k
+- ashnehete
+- asm582
+- astoycos
+- astraw99
+- Atharva-Shinde
+- atiratree
+- atoato88
+- Atoms
+- atosatto
+- AustinAbro321
+- AutuSnow
+- AverageMarcus
+- avni-mahajan
+- AwesomePatrol
+- AxeZhan
+- azaynul10
+- azylinski
+- b1gb4by
+- ballista01
+- barney-s
+- bart0sh
+- bavarianbidi
+- bboreham
+- BcKmini
+- Behiuu
+- bells17
+- bene2k1
+- benjaminapetersen
+- BenjaminBraunDev
+- benluddy
+- benmoss
+- BenTheElder
+- bertinatto
+- bg-chun
+- bgrant0607
+- bhope
+- bianbbc87
+- BigDarkClown
+- binacs
+- bishal7679
+- bitoku
+- BlaineEXE
+- bnallapeta
+- bobbypage
+- bobsira
+- BobyMCbobs
+- bouaouda-achraf
+- bowei
+- Bowser1704
+- bradmccoydev
+- bradmwilliams
+- brancz
+- Braundo
+- brejman
+- brendandburns
+- brianpursley
+- bridgetkromhout
+- bryan-cox
+- Bryce-Soghigian
+- bsalamat
+- bskiba
+- bswartz
+- bwagner5
+- bwsalmon
+- byako
+- bzsuni
+- cadmuxe
+- Caesarsage
+- cahillsf
+- cailyn-codes
+- camilamacedo86
+- caniszczyk
+- capri-xiyue
+- cardil
+- carlory
+- carlossg
+- carmal891
+- cartermckinnon
+- caseydavenport
+- castrojo
+- CatherineF-dev
+- ccojocar
+- cdesiniotis
+- cdrage
+- CecileRobertMichon
+- cezarygerard
+- chadmcrowell
+- chadswen
+- Champbreed
+- chanieljdan
+- chansuke
+- chaochn47
+- chases2
+- cheeseandcereal
+- cheftako
+- chendave
+- chengxiangdong
+- chenlin07
+- chenrui333
+- chetak123
+- chewong
+- cheyang
+- ChieloChi
+- chiukapoor
+- choejwoo
+- Choraden
+- chris-short
+- chrischdi
+- chrishenzie
+- chriskim06
+- chrisohaver
+- christopherhein
+- chw120
+- chymy
+- ciarams87
+- cici37
+- CIPHERTron
+- cjcullen
+- cji
+- cjwagner
+- claudiubelu
+- clebs
+- cloudmelon
+- cndoit18
+- cnmcavoy
+- cnvergence
+- code-elinka
+- coderanger
+- CodesbyUnnati
+- cofyc
+- ComradeProgrammer
+- comtalyst
+- ConnorJC3
+- corentone
+- coulof
+- cpanato
+- cprivitere
+- craigbox
+- creydr
+- csantanapr
+- cvvz
+- cwdsuzhou
+- cyclinder
+- damdo
+- damemi
+- DamianSawicki
+- damikag
+- damsien
+- danbruno101
+- danehans
+- danielvegamyhre
+- DanielXiao
+- Danil-Grigorev
+- danilo-gemoli
+- danwinship
+- danylott
+- darshansreenivas
+- daschott
+- dashpole
+- daveoy
+- david-martin
+- davidgamero
+- davidjumani
+- davidkarlsen
+- DavidXU12345
+- dbonfigli
+- dchen1107
+- deads2k
+- Debanitrkl
+- deepakkinni
+- deitch
+- dejanzele
+- denkensk
+- DerekFrank
+- derekwaynecarr
+- destijl
+- deszhou
+- developowl
+- devigned
+- devikrishnamk0123
+- dewble
+- dfajmon
+- dgrisonnet
+- dhanishaphadate
+- dharaneeshvrd
+- dheeraj-coding
+- didiViking
+- DigitalVeer
+- dims
+- dipesh-rawat
+- displague
+- divya-mohan0209
+- divyanshuprakas-h
+- divyenpatel
+- dixudx
+- dkaluza
+- dkarczmarski
+- dlapcevic
+- dlipovetsky
+- dntosas
+- dobsonj
+- dom4ha
+- dominikhei
+- dougm
+- downfa11
+- dprotaso
+- drew-viles
+- drewhagen
+- drmorr0
+- droslean
+- dulek
+- Dyanngg
+- DylanGraham
+- Eason1118
+- ecordell
+- eddiezane
+- eddycharly
+- edithturn
+- edsoncelio
+- eduartua
+- Edwinhr716
+- ehashman
+- ekam-walia
+- Elbehery
+- electrocucaracha
+- elevran
+- elezar
+- elieserr
+- ElijahQuinones
+- elizabeth-dev
+- ellistarn
+- elmiko
+- ElvinEfendi
+- em-sav
+- embik
+- emilie358
+- EmilienM
+- emmayusufu
+- endocrimes
+- engedaam
+- enj
+- enxebre
+- ericdbishop
+- ericsmalling
+- erictune
+- erikgb
+- ErikJiang
+- esigo
+- esotsal
+- esposem
+- eugeneng04
+- Eundms
+- everettraven
+- everpeace
+- fabi200123
+- fabianvf
+- fabriziopandini
+- faganihajizada
+- faiq
+- Fale
+- fasaxc
+- fatsheep9146
+- fedebongio
+- Fedosin
+- Fei-Guo
+- feiskyer
+- felipeagger
+- FelipeYepez
+- feloy
+- FeLvi-zzz
+- fengshunli
+- ffromani
+- FillZpp
+- fiunchinho
+- floreks
+- flpanbin
+- fmuyassarov
+- fpetkovski
+- Frapschen
+- fsmunoz
+- furkatgofurov7
+- fuweid
+- fykaa
+- g-gaston
+- gab-satchi
+- gabesaba
+- Gacko
+- GaneshBannur
+- Garrybest
+- gauravkghildiyal
+- Gauravpadam
+- gavinkflam
+- geewynn
+- Gekko0114
+- GenPage
+- girikuncoro
+- giuseppe
+- GiuseppeTT
+- gjkim42
+- gjtempleton
+- gnufied
+- googs1025
+- gottwald
+- gouthampacha
+- gracenng
+- graz-dev
+- Gregory-Pereira
+- guicassolato
+- gujingit
+- GunaKKIBM
+- guoard
+- guptaNswati
+- gyuho
+- habibrosyad
+- hackeramitkumar
+- hacktivist123
+- hailkomputer
+- haircommander
+- haiyanmeng
+- hakman
+- hakuna-matatah
+- Haleygo
+- hana-boy
+- HanFa
+- haoranleo
+- haosdent
+- harche
+- hardikdr
+- harshanarayana
+- harshitasao
+- HarshithaMS005
+- HarshwardhanPatil07
+- hasB4K
+- hdp617
+- helayoty
+- henry3260
+- Henrywu573
+- heqg
+- heybronson
+- heyste
+- Hii-Arpit
+- HirazawaUi
+- hj-johannes-lee
+- HoKim98
+- hoskeri
+- howardjohn
+- howieyuen
+- hoxhaeris
+- hshiina
+- Huang-Wei
+- hughdanliu
+- humblec
+- huntergregory
+- huww98
+- huynguyennovem
+- hwdef
+- hyorimlee
+- hzxuzhonghu
+- ialidzhikov
+- iamNoah1
+- iamzili
+- IanColdwater
+- ianychoi
+- ibihim
+- ibm-adarsh
+- ichekrygin
+- idvoretskyi
+- iftachk
+- Ignoramuss
+- iholder101
+- Imtiaz1234
+- inductor
+- ingvagabund
+- inirah02
+- inteon
+- intUnderflow
+- iomarsayed
+- ipochi
+- iPraveenParihar
+- irapandey
+- irvifa
+- isadominguez314
+- itskingori
+- itssimrank
+- itzPranshul
+- ivankatliarchuk
+- ivanvc
+- ivelichkovich
+- j-skiba
+- jackfrancis
+- jaehnri
+- jakobmoellerdev
+- James-Quigley
+- JamesLaverack
+- janetkuo
+- JanKaczmarski
+- JAORMX
+- javadoors
+- jayesh-srivastava
+- jayeshmahajan
+- jaypipes
+- jayunit100
+- jbartosik
+- jberkus
+- jbpratt
+- jbtk
+- jcjesus
+- jdzikowski
+- jeefy
+- Jefftree
+- jefftrojan
+- jeffwan
+- jenshu
+- JeremyOT
+- jeremyrickard
+- jessie1111101
+- jgehrcke
+- jianqiaol
+- jianzhangbjz
+- jichenjc
+- jigisha620
+- jihoon-seo
+- jimangel
+- JimBugwadia
+- jimmidyson
+- Jimmykhangnguyen
+- jingxu97
+- jjk-g
+- jkaniuk
+- jkh52
+- jklaw90
+- jlamillan
+- jlbutler
+- jm-franc
+- jmguzik
+- jmhbnz
+- jmickey
+- joaquimrocha
+- joelanford
+- joelsmith
+- JoelSpeed
+- johananl
+- johnbelamaric
+- johngmyers
+- jonathan-innis
+- jonathanrainer
+- jongwooo
+- Jont828
+- JornShen
+- josh-ferrell
+- joshjms
+- jpbetz
+- jpmcb
+- jprzychodzen
+- Jpsassine
+- jrsapi
+- jrvaldes
+- jsafrane
+- jsturtevant
+- jubittajohn
+- junaiddshaukat
+- justaugustus
+- justinsb
+- jwtty
+- jyotimahapatra
+- k8s-infra-cherrypick-robot
+- k8s-infra-ci-robot
+- k8s-publishing-bot
+- k8s-release-robot
+- kad
+- kahirokunn
+- kaisoz
+- kakts
+- kamarabbas99
+- kamothi
+- kanlkan
+- kannon92
+- karenhchu
+- karimzakzouk
+- karlkfi
+- Karthik-K-N
+- KashishV999
+- kaslin
+- katcosgrove
+- Katharine
+- kaushik229
+- kaushikmitr
+- Kavyanjana
+- kawych
+- kayrus
+- kcmartin
+- Kei-Ta
+- kei01234kei
+- keithmattix
+- kendallnelson
+- kernel-kun
+- kerthcet
+- ketanjani21
+- KevinTMtz
+- kfess
+- kflynn
+- kfswain
+- kgolab
+- khanhtc1202
+- kiashok
+- Kid-Chang
+- kikisdeliveryservice
+- killianmuldoon
+- kincoy
+- kinzhi
+- kirkonru
+- kirti763
+- kishen-v
+- kkeshavamurthy
+- kkk777-7
+- kkkkun
+- KKtheGhost
+- kl52752
+- klueska
+- kmala
+- knabben
+- knelasevero
+- knight42
+- koba1t
+- koksay
+- kolyshkin
+- kow3ns
+- kpucynski
+- kragniz
+- krapie
+- krmayankk
+- krol3
+- krzysied
+- krzyzacy
+- kshalot
+- kuba-wolf
+- kundan2707
+- KunWuLuan
+- kvaps
+- kwiesmueller
+- kwilczynski
+- lalitc375
+- landreasyan
+- laoj2
+- laozc
+- lasomethingsomething
+- lauralorenz
+- LaurentGoderre
+- lavishpal
+- learner0810
+- lechiennn
+- leiyiz
+- lengrongfu
+- lentzi90
+- levi106
+- levikobi
+- lianghao208
+- LiangquanLi930
+- liggitt
+- likakuli
+- lilic
+- linxiulei
+- LionelJouin
+- LiorLieberman
+- listx
+- Liunardy
+- liupeng0518
+- liurupeng
+- liyuerich
+- lizrice
+- lkhun9311
+- llokr1
+- lmktfy
+- LogicalShark
+- lojies
+- longwuyuan
+- lowang-bh
+- lpabon
+- ls-2018
+- lubronzhan
+- lukasmetzner
+- lukaszwojciechowski
+- lunarwhite
+- lunhuijie
+- luthermonson
+- luxas
+- lzhecheng
+- lzung
+- M00nF1sh
+- m3k0813
+- maciaszczykm
+- MaciekPytel
+- macsko
+- Madhurchandran
+- mainred
+- mamrezb
+- mandre
+- mansikulkarni96
+- manzil-infinity180
+- marckhouzam
+- mariafromano-25
+- marosset
+- marquiz
+- marseel
+- MartinForReal
+- MaryamTavakkoli
+- masap
+- mattcary
+- MatteoFari
+- mattfarina
+- mattfenwick
+- matthchr
+- matthyx
+- mattiaperi
+- matzew
+- mauri870
+- mauriciopoppe
+- maxcao13
+- MaximilianoUribe
+- maxsxu
+- MaxymVlasov
+- mayank-agrwl
+- mbianchidev
+- mbobrovskyi
+- mboersma
+- mborsz
+- mboukhalfa
+- mcbenjemaa
+- mcluseau
+- mdbooth
+- mdzraf
+- medyagh
+- mehabhalodiya
+- MenD32
+- mengjiao-liu
+- mengqiy
+- meomnzak
+- mfahlandt
+- mfilocha
+- micahhausler
+- michaelasp
+- michaelhtm
+- MichaelKwok1998
+- MichalZylinski
+- michelle192837
+- michellengnx
+- mickeyboxell
+- mikebrow
+- mikedanese
+- mikejoh
+- mikemorris
+- mikeshng
+- MikeSpreitzer
+- MikeZappa87
+- mimowo
+- misterikkit
+- mitul3737
+- mjudeikis
+- mkimuram
+- mkumatag
+- mlavacca
+- mloiseleur
+- mloskot
+- mm4tt
+- mmamczur
+- mmerkes
+- mmiranda96
+- mneverov
+- mochizuki875
+- moficodes
+- Moh0ps
+- mohitsharma-in
+- Monokaix
+- monotek
+- MorrisLaw
+- mortent
+- moshe010
+- moshevayner
+- mowangdk
+- mpatlasov
+- mpuckett159
+- mresvanis
+- MrFreezeex
+- mrgiles
+- MrHohn
+- mrueg
+- mrunalp
+- msau42
+- mskrocki
+- mtardy
+- mtaufen
+- mtrqq
+- mtulio
+- Mujib-Ahasan
+- munnerz
+- muraee
+- musaprg
+- MushuEE
+- mwielgus
+- mwysokin
+- mxpv
+- my-git9
+- mzaian
+- n4j
+- nabokihms
+- nan-yu
+- nasa9084
+- naseyro
+- nataliesea
+- natalisucks
+- natasha41575
+- nate-double-u
+- natherz97
+- nawazkh
+- nayihz
+- ncdc
+- nckturner
+- ndixita
+- negz
+- neoaggelos
+- neolit123
+- nerdeveloper
+- neronkang
+- network-charles
+- ngopalak-redhat
+- NicholasBlaskey
+- nicolexin
+- nikParasyr
+- nilekhc
+- nilo19
+- Nilsachy
+- nimbinatus
+- niranjandarshann
+- nirrozenbaum
+- nirs
+- nitishfy
+- niuzhenguo
+- nixpanic
+- njtran
+- njuettner
+- nmn3m
+- nnmin-aws
+- NOHHYEONGJUN
+- NoicFank
+- nojnhuh
+- norbertcyran
+- npinaeva
+- npolshakova
+- nrb
+- nsega
+- ntheanh201
+- ntnn
+- nunnatsa
+- nvtkaszpir
+- nwnt
+- Octopusjust
+- odinuge
+- ofirc
+- Okabe-Junya
+- olderTaoist
+- olekzabl
+- olemarkus
+- oliviassss
+- omerap12
+- Oneimu
+- onlydole
+- oomichi
+- orenc1
+- OriHoch
+- OrlinVasilev
+- orsenthil
+- p0lyn0mial
+- pablo-ruth
+- pacoxu
+- pajakd
+- pandaamanda
+- pandacooming
+- panslava
+- parispittman
+- PatrickLaabs
+- paulofponciano
+- pbetkier
+- PBundyra
+- pegasas
+- peppi-lotta
+- perriea
+- PersistentJZH
+- petr-muller
+- pfeifferj
+- Phaow
+- pierluigilenoci
+- pierreprinetti
+- ping035627
+- piosz
+- PiotrProkop
+- pjbgf
+- pjsharath28
+- pmalek
+- pmengelbert
+- pnbrown
+- pohly
+- poonam-lamba
+- porridge
+- pradeepvrd
+- Pradumnasaraf
+- Prajyot-Parab
+- prasadkatti
+- prash2512
+- prateekgogia
+- pravarag
+- pravk03
+- presztak
+- prezha
+- prianna
+- princepereira
+- Princesso
+- priyanshuraj400
+- Prucek
+- psschwei
+- puerco
+- PushkarJ
+- pwittrock
+- pwschuurman
+- qbarrand
+- qedrakmar
+- qingwave
+- qiutongs
+- qlijin
+- Qqkyu
+- RA489
+- raelga
+- raesene
+- Raffo
+- rahulgurnani
+- RainbowMango
+- Rajalakshmi-Girish
+- rajaskakodkar
+- rajatchopra
+- rajibmitra
+- RajPrakash681
+- rakechill
+- rakshitgondwal
+- ramrodo
+- Random-Liu
+- randomvariable
+- raravena80
+- rashansmith
+- rata
+- RaunakShah
+- ravisantoshgudimetla
+- rayandas
+- rayowang
+- raywainman
+- rdalbuquerque
+- reetasingh
+- Rei1010
+- rekcah78
+- remyleone
+- rexagod
+- reylejano
+- rf232
+- rhrmo
+- riaankleinhans
+- ricardoapl
+- Richabanker
+- richardcase
+- rifelpet
+- riita10069
+- rikatz
+- RinkiyaKeDad
+- rishabhraj1572
+- ritazh
+- Ritikaa96
+- ritikaguptams
+- rjbez17
+- rjsadow
+- rlenferink
+- rmohr
+- RobertKielty
+- robscott
+- rohitagarwal003
+- rolfedh
+- romanbaron
+- RomanBednar
+- ronaldngounou
+- RooobinYe
+- Roslaan001
+- rothgar
+- roycaihw
+- rphillips
+- rrangith
+- rschalo
+- rst0git
+- rthallisey
+- ruquanzhao
+- rushmash91
+- rxinui
+- ryan-mist
+- ryan-su-12
+- RyanAoh
+- ryanzhang-oss
+- rytswd
+- rzlink
+- s-urbaniak
+- S0okJu
+- saad-ali
+- sAchin-680
+- SachinVarghese
+- saikat-royc
+- sairameshv
+- sajibAdhi
+- salasberryfin
+- salaxander
+- salehsedghpour
+- sallyom
+- sambdavidson
+- samuelkarp
+- samuhale
+- samzong
+- sanchezl
+- sanchita-07
+- sandeepkanabar
+- SandeepPissay
+- sandipanpanda
+- sanposhiho
+- sarab97
+- SaranBalaji90
+- sarthaksarthak9
+- Sarthug99
+- sarveshr7
+- saschagrunert
+- SataQiu
+- sats-23
+- satyampsoni
+- saurav-agarwalla
+- savitharaghunathan
+- sawsa307
+- SayakMukhopadhyay
+- sayanchowdhury
+- sayantani11
+- sbangari
+- sbueringer
+- scaliby
+- schrej
+- SD-13
+- sdowell
+- Sea-n
+- Sean-790761
+- seanmalloy
+- seans3
+- seanschneeweiss
+- sebastienvas
+- seh
+- seifrajhi
+- semx
+- seokho-son
+- serathius
+- serbrech
+- serenity611
+- SergeyKanzhelev
+- sergeyshevch
+- ShaanveerS
+- shachartal
+- shaikenov
+- shanduur
+- shaneutt
+- shannonxtreme
+- sharmarahul8222
+- shawnhanx
+- shecodesmagic
+- sheldon-lang
+- shengnuo
+- sherine-k
+- shivamerla
+- shmuelk
+- shraddhabang
+- Shreesha001
+- shrutiyam-glitch
+- shu-mutou
+- Shubham82
+- shurup
+- shyamjvs
+- siddhant-khisty
+- silvery1622
+- SimonBaeumer
+- singh1203
+- Singularity23x0
+- sivchari
+- siyuanfoundation
+- sjenning
+- Skarlso
+- skitt
+- skl
+- skriss
+- slashpai
+- smarterclayton
+- smarticu5
+- smg247
+- smileusd
+- smoshiur1237
+- sn3hay
+- Sneha-at
+- snehachhabria
+- sniok
+- snorwin
+- sohankunkerkar
+- soltysh
+- songxiao-wang87
+- spencerhance
+- spowelljr
+- spurin
+- spzala
+- squeed
+- sreeram-venkitesh
+- srikiz
+- Srishti-j18
+- srivastav-abhishek
+- srm09
+- SRodi
+- stealthybox
+- stephenfin
+- stevekuznetsov
+- Stevenjin8
+- stlaz
+- stmcginnis
+- stormqueen1990
+- stp-ip
+- strongjz
+- sttts
+- sudermanjr
+- sudharshanibm
+- sumukha-radhakrishna
+- sunjayBhatia
+- Sunnatillo
+- sunnylovestiramisu
+- sunpa93
+- sunya-ch
+- superbrothers
+- SuperSon7
+- surajssd
+- Svarrogh1337
+- SwathiR03
+- swatisehgal
+- swetharepakula
+- sxllwx
+- szuecs
+- t-inu
+- T-Lakshmi
+- tabbysable
+- tallaxes
+- tallclair
+- tamalsaha
+- tao12345666333
+- TapanManu
+- tariq1890
+- tasdikrahman
+- TatianaSelezneva
+- taylorwaggoner
+- tchap
+- tedyu
+- tengqm
+- tenzen-y
+- TerryHowe
+- terrytangyuan
+- TessaIO
+- tetianakh
+- thc1006
+- theobarberbany
+- thisisharrsh
+- thockin
+- thuanpham582002
+- tico88612
+- timoreimann
+- timwangmusic
+- TineoC
+- tiny-li
+- tjons
+- tkashem
+- tmurakam
+- tnozicka
+- tnqn
+- tobiasgiese
+- togettoyou
+- tokt
+- tomasaschan
+- Tomy2e
+- torredil
+- TortillaZHawaii
+- tosi3k
+- toVersus
+- towca
+- tpantelis
+- trasc
+- trieungoctam
+- troy0820
+- troychiu
+- truongnh1992
+- tsj-30
+- tsmetana
+- tssurya
+- ttakahashi21
+- ttsuuubasa
+- tzifudzi
+- tzneal
+- u-kai
+- uablrek
+- ubergesundheit
+- Udi-Hofesh
+- umagnus
+- upodroid
+- Urvashi0109
+- usize
+- utam0k
+- UtkarshUmre
+- vadasambar
+- vaibhav2107
+- Vaishnav88sk
+- vamsikrishna-siddu
+- VannTen
+- varshaprasad96
+- varunrsekar
+- venuchitta
+- Verolop
+- vicentefb
+- Victorthedev
+- vikasbolla
+- viktoriaas
+- vinayakankugoyal
+- vinaykul
+- vincepri
+- vishalanarase
+- vishesh92
+- visheshtanksale
+- vishnukothakapu
+- vitorfloriano
+- vivekk16
+- vladikkuzn
+- vladimirvivien
+- vmishra22
+- voelzmo
+- Volatus
+- vrutkovs
+- vshkrabkov
+- Vyom-Yadav
+- wackxu
+- WAFriend3416
+- walidghallab
+- wangnyue
+- wangyysde
+- wangzhen127
+- wedaly
+- weilaaa
+- weizhouapache
+- weizhoublue
+- wendy-ha18
+- wenjiaswe
+- whtssub
+- willie-yao
+- wilsonwu
+- windsonsea
+- winiciusallan
+- wojtek-t
+- wongma7
+- wonyongg
+- wrkode
+- wweiwei-li
+- wyike
+- wzshiming
+- x0rw
+- x13n
+- xcarolan
+- xdu31
+- xichengliudui
+- xigang
+- xing-yang
+- xirehat
+- xmudrii
+- xrstf
+- XudongLiuHarold
+- Xunzhuo
+- xuzhenglun
+- yadvr
+- yagikota
+- yagonobre
+- YamasouA
+- YangjinanHu
+- yangjunmyfm192085
+- yankay
+- YanzhaoLi
+- yaroslava-serdiuk
+- yashasvimisra2798
+- yashrajshuklaaa
+- yashsingh74
+- yastij
+- ybettan
+- ydFu
+- yedou37
+- yevgeny-shnaidman
+- YevheniiOrlovEngineering
+- yibozhuang
+- YifeiZhuang
+- yindia
+- ykakarap
+- yliaog
+- ylink-lfs
+- yongruilin
+- YoungJinJung
+- youngnick
+- yt2985
+- yuanchen8911
+- yuanwang04
+- yue9944882
+- YuikoTakada
+- yujen77300
+- yujuhong
+- yuluo-yx
+- yunchi0921
+- yussufsh
+- yuwenma
+- yuzhiquan
+- yxxhero
+- z1cheng
+- za
+- zac-nixon
+- zetaab
+- zetxqx
+- zhanggbj
+- zhangxyjlu
+- zhifei92
+- zhucan
+- ziyi-xie
+- zmerlynn
+- zouyee
+- zqzten
+- zshihang
+- zvonkok
+- zwpaper
+- zylxjtu
+members_can_create_repositories: false
+name: Kubernetes
+teams:
+  api-approvers:
+    description: Approve changes to stable Kubernetes APIs and addition of new beta/stable
+      APIs
+    members:
+    - deads2k
+    - liggitt
+    - msau42
+    - smarterclayton
+    - thockin
+    privacy: closed
+    repos:
+      api: write
+  api-reviewers:
+    description: See also api-approvers.
+    members:
+    - deads2k
+    - enj
+    - everettraven
+    - JoelSpeed
+    - jpbetz
+    - liggitt
+    - msau42
+    - pohly
+    - smarterclayton
+    - soltysh
+    - tallclair
+    - thockin
+    privacy: closed
+    repos:
+      api: read
+  bash-firefighters:
+    description: Folks with expertise in bash reviews
+    maintainers:
+    - cblecker
+    members:
+    - BenTheElder
+    - cjwagner
+    - stevekuznetsov
+    - sttts
+    privacy: closed
+  bots:
+    description: Bot Service Accounts in the Kubernetes org
+    maintainers:
+    - k8s-ci-robot
+    - k8s-github-robot
+    - thelinuxfoundation
+    members:
+    - k8s-publishing-bot
+    - k8s-release-robot
+    privacy: closed
+  client-go-admins:
+    description: Admin access to the client-go repo
+    members:
+    - deads2k
+    - fedebongio
+    - jpbetz
+    - sttts
+    privacy: closed
+    repos:
+      client-go: admin
+  client-go-maintainers:
+    description: ""
+    members:
+    - sttts
+    privacy: closed
+    repos:
+      client-go: write
+  cloud-provider-vsphere-admins:
+    description: Admin access to cloud-provider-vsphere repo
+    members:
+    - andrewsykim
+    - lubronzhan
+    privacy: closed
+    repos:
+      cloud-provider-vsphere: admin
+  cloud-provider-vsphere-maintainers:
+    description: Write access to the cloud-provider-vsphere repo
+    members:
+    - andrewsykim
+    - divyenpatel
+    - dougm
+    - SandeepPissay
+    privacy: closed
+    repos:
+      cloud-provider-vsphere: write
+  cncf-conformance-wg:
+    description: ""
+    members:
+    - bgrant0607
+    - dims
+    - johnbelamaric
+    - rjbez17
+    - smarterclayton
+    privacy: closed
+  cncf-wg:
+    description: The cncf working group
+    maintainers:
+    - thelinuxfoundation
+    members:
+    - caniszczyk
+    privacy: closed
+  code-generator-admins:
+    description: Admin access to the code-generator repo
+    members:
+    - deads2k
+    - sttts
+    privacy: closed
+    repos:
+      code-generator: admin
+  code-generator-maintainers:
+    description: Write access to the code-generator repo
+    members:
+    - deads2k
+    - sttts
+    privacy: closed
+    repos:
+      code-generator: write
+  code-of-conduct-committee:
+    description: Kubernetes Code of Conduct Committee
+    members:
+    - AnaMMedina21
+    - divya-mohan0209
+    - endocrimes
+    - jeremyrickard
+    - stmcginnis
+    privacy: closed
+  dep-approvers:
+    description: People who can approve dependency changes in kubernetes/kubernetes
+    members:
+    - BenTheElder
+    - dims
+    - liggitt
+    - soltysh
+    - thockin
+    privacy: closed
+    repos:
+      kubernetes: read
+  dns-admins:
+    description: Admin access to the dns repo
+    members:
+    - bowei
+    - MrHohn
+    - thockin
+    privacy: closed
+    repos:
+      dns: admin
+  dns-maintainers:
+    description: Write access to the dns repo
+    members:
+    - bowei
+    - MrHohn
+    - thockin
+    privacy: closed
+    repos:
+      dns: write
+  examples:
+    description: Creation and curation of example applications that run on Kubernetes
+    members:
+    - ahmetb
+    - idvoretskyi
+    - janetkuo
+    - jayunit100
+    - pwittrock
+    privacy: closed
+  examples-admins:
+    description: Admin access to the examples repo
+    members:
+    - idvoretskyi
+    privacy: closed
+    repos:
+      examples: admin
+  examples-maintainers:
+    description: Write access to the examples repo
+    members:
+    - ahmetb
+    - idvoretskyi
+    privacy: closed
+    repos:
+      examples: write
+  gengo-admins:
+    description: Admin access to the gengo repo
+    members:
+    - smarterclayton
+    - thockin
+    - wojtek-t
+    privacy: closed
+    repos:
+      gengo: admin
+  gengo-maintainers:
+    description: Write access to the gengo repo
+    members:
+    - thockin
+    privacy: closed
+    repos:
+      gengo: write
+  git-sync-admins:
+    description: Admin access to the git-sync repo
+    members:
+    - mikedanese
+    - thockin
+    privacy: closed
+    repos:
+      git-sync: admin
+  git-sync-maintainers:
+    description: Write access to the git-sync repo
+    members:
+    - mikedanese
+    - stp-ip
+    - thockin
+    privacy: closed
+    repos:
+      git-sync: write
+  goog-gke:
+    description: Google Kubernetes Engine
+    members:
+    - cjcullen
+    - destijl
+    - zmerlynn
+    privacy: closed
+  goog-image:
+    description: ""
+    members:
+    - dchen1107
+    privacy: closed
+  ingress-nginx-admins:
+    description: Admin access to the ingress-nginx repo
+    members:
+    - strongjz
+    privacy: closed
+    repos:
+      ingress-nginx: admin
+  ingress-nginx-maintainers:
+    description: Write access to the ingress-nginx repo
+    members:
+    - cpanato
+    - strongjz
+    - tao12345666333
+    privacy: closed
+    repos:
+      ingress-nginx: write
+  intel:
+    description: ""
+    members:
+    - bart0sh
+    - kad
+    privacy: closed
+  kube-openapi-admins:
+    description: Admin access to the kube-openapi repo
+    members:
+    - apelisse
+    - deads2k
+    privacy: closed
+    repos:
+      kube-openapi: admin
+  kube-openapi-maintainers:
+    description: Write access to the kube-openapi repo
+    members:
+    - apelisse
+    - Jefftree
+    - roycaihw
+    privacy: closed
+    repos:
+      kube-openapi: write
+  kubectl-admins:
+    description: Admin access to the kubectl repo
+    members:
+    - ardaguclu
+    - eddiezane
+    - mpuckett159
+    - soltysh
+    privacy: closed
+    repos:
+      kubectl: admin
+  kubectl-maintainers:
+    description: Write access to the kubectl repo
+    members:
+    - ardaguclu
+    - eddiezane
+    - mpuckett159
+    - soltysh
+    privacy: closed
+    repos:
+      kubectl: write
+  kubernetes-maintainers:
+    description: Write access to the kubernetes repo. Follow the process in https://github.com/kubernetes/community/blob/master/community-membership.md
+    maintainers:
+    - cblecker
+    - thelinuxfoundation
+    members:
+    - apelisse
+    - BenTheElder
+    - cheftako
+    - dchen1107
+    - deads2k
+    - dims
+    - jsafrane
+    - liggitt
+    - smarterclayton
+    - soltysh
+    - sttts
+    - thockin
+    - wojtek-t
+    privacy: closed
+    repos:
+      apiextensions-apiserver: write
+      client-go: write
+      kube-aggregator: write
+      kubernetes: write
+      sample-apiserver: write
+      sample-controller: write
+  kubernetes-staging-publish-cops:
+    description: will be notified if the robot fails to publish the staging folder
+      to repos
+    members:
+    - deads2k
+    - sttts
+    privacy: closed
+  owners:
+    description: Kubernetes GitHub Owners
+    maintainers:
+    - cblecker
+    - jasonbraganza
+    - MadhavJivrajani
+    - mrbobbytables
+    - nikhita
+    - palnabarun
+    - Priyankasaggu11929
+    privacy: closed
+    repos:
+      org: admin
+  perf-tests-admins:
+    description: Admin access to the perf-tests repo
+    members:
+    - bowei
+    - wojtek-t
+    privacy: closed
+    repos:
+      perf-tests: admin
+  perf-tests-maintainers:
+    description: Write access to the perf-tests repo
+    members:
+    - bowei
+    - mengqiy
+    - shyamjvs
+    - wojtek-t
+    privacy: closed
+    repos:
+      perf-tests: write
+  sample-apiserver-admins:
+    description: Admin access to the sample-apiserver repo
+    members:
+    - bgrant0607
+    privacy: closed
+    repos:
+      sample-apiserver: admin
+  sample-controller-admins:
+    description: Admin access to the sample-controller repo
+    members:
+    - bgrant0607
+    privacy: closed
+    repos:
+      sample-controller: admin
+  security-response-committee:
+    description: Please report security issues to https://kubernetes.io/security
+    members:
+    - cjcullen
+    - enj
+    - joelsmith
+    - micahhausler
+    - natherz97
+    - stlaz
+    - tabbysable
+    - vinayakankugoyal
+    - Vyom-Yadav
+    previously:
+    - product-security-team
+    - product-security-committee
+    privacy: closed
+    repos:
+      committee-security-response: admin
+  stage-bots:
+    description: Bots that only have admin access to staged repositories. Giving admin
+      access to other repositories may allow the bot to automatically unintentionally
+      close issues in those repositories.
+    members:
+    - k8s-publishing-bot
+    privacy: closed
+    repos:
+      api: admin
+      apiextensions-api: admin
+      apiextensions-apiserver: admin
+      apimachinery: admin
+      apiserver: admin
+      cli-runtime: admin
+      client-go: admin
+      cloud-provider: admin
+      cluster-bootstrap: admin
+      code-generator: admin
+      component-base: admin
+      component-helpers: admin
+      controller-manager: admin
+      cri-api: admin
+      cri-client: admin
+      cri-streaming: admin
+      csi-translation-lib: admin
+      dynamic-resource-allocation: admin
+      endpointslice: admin
+      externaljwt: admin
+      kms: admin
+      ktesting: admin
+      kube-aggregator: admin
+      kube-controller-manager: admin
+      kube-proxy: admin
+      kube-scheduler: admin
+      kubectl: admin
+      kubelet: admin
+      legacy-cloud-providers: admin
+      metrics: admin
+      mount-utils: admin
+      node-api: admin
+      pod-security-admission: admin
+      sample-apiserver: admin
+      sample-cli-plugin: admin
+      sample-controller: admin
+      streaming: admin
+  steering-committee:
+    description: Kubernetes Steering Committee
+    maintainers:
+    - Priyankasaggu11929
+    members:
+    - elmiko
+    - janetkuo
+    - katcosgrove
+    - pacoxu
+    - ritazh
+    - soltysh
+    privacy: closed
+    repos:
+      .project: admin
+      kubernetes-template-project: admin
+      steering: admin
+  ubuntu-image:
+    description: ""
+    members:
+    - dchen1107
+    privacy: closed
+  utils-admins:
+    description: Admin access to the utils repo
+    members:
+    - apelisse
+    - dims
+    - mengqiy
+    - pwittrock
+    - thockin
+    privacy: closed
+    repos:
+      utils: admin
+  utils-maintainers:
+    description: Write access to the utils repo
+    members:
+    - apelisse
+    - dims
+    - mengqiy
+    - pwittrock
+    - thockin
+    privacy: closed
+    repos:
+      utils: write
