@@ -1966,3 +1966,114 @@ OSAA 和 Tokenomics Foundation 虽未独立建管线，但以下信号值得通�
 5. **「区域 / 第三方参照系」第二次出现，且这次不在欧美中三地**（Research ICT Africa，非洲）：与 #63 CNAS（英文政策侧）构成「政策侧的两翼」。**判据：NIE 的「制度多样性」需要的是**非欧美非中**的样本，而不是又一个欧美智库**——本库此前的国际来源几乎全是 LF/ASF/英美德日，非洲侧只有这一条。
 6. **队列「无新来源」的连续判定本身是信号（12-09 … 12-15 共 4 天）**：上游「来源发现」板块已连续多日无新增 → 与 12-11 线索 4 同题（**来源池只进不出**）。本 job 按约定不推定漏报；若上游 prompt 该步骤被静默删掉，需回查——**本轮仍未查（留待适兕定）**。
 7. **Velox / spacelinux 已被 monitored-sources.md 收录（#52 + cronjob 仓 ad0f15f），本 job 不重复登记**：这是「cronjob 仓的 monitored-sources.md」与「pulse 仓的 registry.yaml」**两条登记面并存**的第一个明确交叉——判据：本 job 的落盘面是 `pulse/`（registry.yaml + scripts），**monitored-sources.md 是上游 news 监测池的表，两者不要混写**（避免重复落地）。
+
+## 新来源评估 — 2026-12-16 ~ 2026-12-22 队列（P0 ×1 / P1 ×1 / P2 ×8 / 排除 ×2）
+
+> 队列文件 7 份（12-16 … 12-22），12-16 自报「无新来源站点入队列」（4 条 `eclipse-score` / `OpenSecureAIAlliance/governance` / `Akrites-Foundation/SIRT` / `eclipsesdv.org` 均为项目治理档案或基金会博客，上游已标「待人工确认」）。
+> 实际提取候选 **10 个**，P0 落地 1 个（`kubernetes-community-governance/`，第九个 P0），P1 1 个，P2 8 个，排除 2 个。
+> 所有 URL 于 2026-12-22 04:30–05:10 CST 实测，读数为一手 curl / GitHub API。
+
+### 排除 / 不入池来源（2026-12-16 ~ 2026-12-22）
+
+| 来源 | 原因 |
+|------|------|
+| 2026-12-16 队列 | ⏭️ 自报无新来源站点：4 条 `eclipse-score` / `OpenSecureAIAlliance/governance` / `Akrites-Foundation/SIRT` / `eclipsesdv.org` 均为项目治理档案或基金会官方博客，属观测点；与 12-15 对 `opensearch-project/technical-steering` 的处置一致，本库不重复写 |
+| `anthropics/rattle`（12-20 + 12-22 两次入队） | ⏭️ **项目 ≠ 来源**（12-19 / 12-20 判例重申）。数据可复核（2026-12-22 实测 28,941★ / 2,336 fork / 269 PR / **0 merged** / 341 issue / 唯一 commit `3237c149` / `pushed_at` 停在 12-17T18:59:46Z），但它是**单公司单项目**、无随时间变化的可机读制度对象 → 只作观测点，不入 registry。与 12-19 0security / 12-21 chicane 同处置 |
+| `verne.sh`（12-22 队列，列但置信度低） | ⏭️ 个人博客 + 单篇退出声明（2026-12-22 实测 200 / 10,948 B）。上游自标「仅列表」。判据：**个人博客属「需人工确认」且单篇无法形成时序增量** → 不入池，留作 #22 verne 退出叙事的素材（与 hyperknot 12-12 的「有 feed 也无增量」同族但更极端：连 feed 都无） |
+| `eclipse-score`（12-16）/ `OpenSecureAIAlliance/governance`（12-16） | ⏭️ 项目治理档案，非「来源」站点；上游已标「待人工确认」。与 11-24 gitlab.osti.gov 判例同型：**同一判断不落第二个数据源**（选举/治理文本已有 ai-policy-registry + llvm-discourse 两条通道） |
+
+### P1（观察期）
+
+## 2026-12-22 — Open Intelligence Foundation（openintelligence.foundation）· 政策倡议组织
+
+- 评级：**P1**（队列标「待人工确认」；本轮实测站点 200 / 但**倡议立场明确、非研究机构**，只能当一手反对派材料）
+- 来源类型：501(c)(3) 政策倡议/教育组织（旧金山）
+- NIE 典型性：**North 3**（「开放是否受第一修正案保护」这条 2027 年最硬制度线的一手文献：公开信列五条判例 Lamont 1965 / Bernstein 1996 / Junger v. Daley 2000 / Sorrell 2011 / McIntyre 1995；锁定的法案文本 H.R. 11301 在 congress.gov 可逐条查）/ **A&R 3**（谁在立法定义「开放模型 = 受宪法保护的表达：谁被排除在定义外」）/ Ostrom 1（公共池塘的规范化论证）。约 2 轴。
+- 数据源状态（2026-12-22 实测）：`https://openintelligence.foundation/protect-open-models/` 页面可达（队列给该 URL）；**但倡议组织的文本不构成时序流**（公开信一次性发布、五条判例是既有文献），且没有 RSS/feed 的证据 → 属「定向取」而非「增量监测」。
+- 为什么不升 P0：**倡议 ≠ 数据源**。与 12-18 OSAIDefense.org / 12-19 HackerNoon 同族判例（立场明确、非研究机构）——三条合起来是「开放权重立法战场」的一手-二手-三手证据链，但**它们都不产生可周期性变化的制度对象**。
+- 升级触发：① 该组织发起**诉讼/amicus brief**（出现案号）→ 做「第一修正案 × 开源许可」专题；② H.R. 11301 在 congress.gov 出现委员会动作 → 届时从 Tally 一类立法追踪台取数，不从倡议站取。
+- 与现有池的关系：与 #63 CNAS（英文政策侧智库）、12-18 OSAIDefense.org 构成「政策侧第三条线」；**无重复**。
+
+### P2（记录备案）
+
+## 2026-12-17 — shattered.io / Open Source Experience（巴黎）峰会
+
+- 评级：**P2**
+- 来源类型：技术媒体二次整理（shattered.io）/ 会议（opensourceexperience.org）
+- NIE 典型性：shattered.io 1 轴（会区分「报道确认的」与「作者本人论文的」、主动标注「哪些数字未被报道证实」= 测量纪律的一次性样本）；OSX 峰会 1 轴（欧洲开源行业政策峰会，会出「企业高管原话」一手文本）
+- 数据源状态：shattered.io 队列自标「置信度中，作观测点，非来源站」；OSX 峰会队列自标「置信度中（单次命中）」。两站均未做增量性测试。
+- 建议触发条件：shattered.io 若出现 **≥3 篇**带「未证实数字」标注的开源政治报道 → 重评；OSX 峰会若发布可下载的议程/讲稿 PDF 集 → 做一次「企业高管原话」对读。
+
+## 2026-12-18 — OSAIDefense.org（Open Source AI Defense）
+
+- 评级：**P2**
+- 来源类型：政策倡议/教育组织（Eric S. Raymond 任主席，顾问含 Gregory Kurtzer）
+- NIE 典型性：2 轴（A&R 2：开放权重立法线上第一个常设 advocacy 组织；North 2：政策 tracker 自称 20 条、12-12 核验）
+- 数据源状态（2026-12-18 队列 + 2026-12-22 实测）：站点 200 / 159,214 B；**源码 BSD 2-Clause 开在 github.com/OSAIDefense/www 可核**——但源码开源 ≠ 数据可增量（tracker 是静态页）。
+- 建议触发条件：tracker 出现可 diff 的结构化文件（如 `tracker.yaml` / 每条的 state 字段）→ 升 P1。
+
+## 2026-12-18 — Eclipse AI Registry（ai.open-vsx.org / eclipsefdn-ai-registry）
+
+- 评级：**P2**
+- 来源类型：基金会联邦式注册表（治理档案）
+- NIE 典型性：3 轴（Ostrom 3：**「一个『信任注册表』自己用什么治理」**= 边界规则的自指；Williamson 2：vendor 仓由各厂商自管、registry-core 做聚合 = 联邦式混合治理；A&R 2：8 个 vendor 仓 `inferred: true` 自陈「该组织并未背书」）
+- 数据源状态（2026-12-22 实测）：`ai-registry-core` **6★ / created 2026-04-30 / 21 个 vendor 仓（`vendors.json` 23 条记录，2 条为组织自身）**、`pushed_at 2026-12-21T15:51:17Z`；根目录**无 CODEOWNERS / 无 GOVERNANCE / 无 MAINTAINERS**（实测 contents 列表：AGENTS.md / CLAUDE.md / RUNBOOK.md 有，治理文件没有）；`vendors.json` **当前 0 个 `inferred: true`**（12-18 队列记 21 个 vendor 里 8 个 inferred → **三天内被清掉，这是一个可跟踪的「自陈背书」消失事件**）
+- 建议触发条件：① 出现 `CODEOWNERS` / `GOVERNANCE.md` → 升 P1（判据 = 信任注册表是否给自己写了治理规则）；② 出现第三方按该 registry 做筛选（被引用）→ 升 P1。
+
+## 2026-12-19 — HackerNoon（hackernoon.com）· 技术社区 / 独立分析媒体
+
+- 评级：**P2**
+- 来源类型：技术社区 / 独立分析媒体
+- NIE 典型性：1 轴（A&R 1：对 H.R. 11301 的 100 位公开表态者统计 75 反对 / 17 支持 / 8 居中，含人名、立场、出处 = 「谁在公开站队」的可复核聚合）
+- 数据源状态（2026-12-22 实测）：站 200 / 370,734 B；**平台开放投稿、质量参差**，该篇统计方法可复核但**无固定栏目/feed 证据**。
+- 建议触发条件：该站出现「开源治理/立法表态」栏目（或 RSS 中有 `opensource` 标签筛选）→ 升 P1。
+
+## 2026-12-19 — github.com/0sec-labs/0security（0security）
+
+- 评级：**P2**
+- 来源类型：开源 AI 安全 agent 项目
+- NIE 典型性：2 轴（Ostrom 2：把「AI 找到的漏洞」分 Confirmed（模型自述）vs Verified（断网容器跑探测脚本复现）—— **「谁给 AI 的结论背书」的规则**；Williamson 2：每个报告送维护者前有真人研究员签字 = 审核权在科层）
+- 数据源状态：队列自标「项目年轻、自报数据；标准设计与验证哲学可读」。**项目 ≠ 来源**（与 12-18 anthropics/rattle 同判）。
+- 建议触发条件：若 `0security` 的 Verified 分级被 ≥1 个上游项目（如 kernel/上游维护者）在公告里引用 → 升 P1（判据 = 标准被外部采用）。
+
+## 2026-12-20 — `the-shop/mitnc`（MITNC-1.0）
+
+- 评级：**P2**
+- 来源类型：许可证文本 / 社区产物仓库
+- NIE 典型性：3 轴（Coase 3：**「只对单一法人（Anthropic）关闭」的 MIT 派生许可证第一次被写成可复用模板**：SPDX `LicenseRef-MITNC-1.0`、EU DSM 4(3) machine-readable opt-out、衍生 weights 的 flow-down 条款；A&R 3：README 自陈因 OSD §5 禁止歧视特定组织故属 source-available 而非 OSI 开源——「开源缺少对等开放工具」的可复核文本；North 2：把「歧视性许可」从个案写成 SPDX 可识别的模板）
+- 数据源状态：队列自标「1 commit、作者匿名」；**许可证文本是静态产物，不是时序流**（无法形成增量）。
+- 建议触发条件：① 若第二个项目把 MITNC 作为衍生许可采用（跨仓 grep 命中）→ 升 P1，做「对等关闭」的扩散计数；② 若 OSI 对它出正式声明 → 做一次「OSD §5 边界」对读（不升 P0：**它不是数据源，它是文本对象**）。
+
+## 2026-12-20 — dlgt.io（Delegate 博客）· 独立审计博客
+
+- 评级：**P2**
+- 来源类型：独立审计博客
+- NIE 典型性：2 轴（Ostrom 2：对 `anthropics/rattle` 全仓审计 59,147 文件 / 13,269,937 行，含 parser grammar 与威胁模型逐条对照、无 CI、7 个 bug 全未修 = 「可复核第三方审计」的样本，与 0security 的 Confirmed vs Verified 同型；A&R 2：README 承诺与仓库实际并排摆 = 谁被监督）
+- 数据源状态（2026-12-22 实测）：站 200 / 184,445 B；队列自标「审计对象单一、作者匿名」。
+- 建议触发条件：出现 **≥3 篇**不同对象的审计（非单一大厂项目）→ 升 P1。
+
+## 2026-12-21 — `manifold-security/chicane`
+
+- 评级：**P2**
+- 来源类型：安全团队开源项目（Apache-2.0，Go 反向代理）
+- NIE 典型性：2 轴（Williamson 2：AI 时代「防御性欺骗」这一新类别第一次以可读源码形状出现；Ostrom 2：**自承 benchmark 靠不住**——「两个模型预算不同、每次路线不同」= 自报数字的校准样本，与 12-18 VulnCheck 同型）
+- 数据源状态：队列自标「2 位贡献者 `asofter`/`zt90nqm`、12-17 才建仓」。项目 ≠ 来源。
+- 建议触发条件：若该类别被 ≥1 个基金会/规范纳入（如 OpenSSF 项目列表）→ 升 P1。
+
+## 2026-12-21 — `cloudspannerecosystem/spannercg`
+
+- 评级：**P2**
+- 来源类型：大厂官方开源项目（MIT，代码图索引器 + MCP 工具）
+- NIE 典型性：2 轴（Coase 2：**「源码不出本地、图元数据进 Spanner」= 一次分工重划**（谁理解代码结构、谁只读原文）；Williamson 2：成本工程自陈省 50% token / 65% 工具调用 = 私有化的度量代价）
+- 数据源状态：队列自标「1 位贡献者 `cqian23`、11-30 建仓」。项目 ≠ 来源。
+- 建议触发条件：若出现第二家 agent 基础设施采用同架构（源码本地 + 图元数据外置）→ 升 P1。
+
+### 本轮制度信号（队列附带，非独立数据源）
+
+1. **「罚则写下来了，救济通道没长出来」第一次拿到同一项目的两份文本并排（K8s 本轮实测）**：`contributing.md`（2026-12-14 起）写「Repeated violations may result in loss of access to the Kubernetes GitHub organizations」，**全文 grep 不到一条申诉/复检条款**；而同一仓的 `community-membership.md` L208-233 对「不活跃」成员写清了 12 个月无贡献 → CNCF DevStats 计量 → 「may open an issue to quickly be re-instated」。**同一个项目、两种被移出名册的方式，只有一种写了怎么回来。** 判据 = 规则是否配有可执行的分歧解决机制（Ostrom 八原则之一）。
+2. **「执行层先于文本层存在」第二次实证**：`github-management/github-moderation.md` 最早提交 **2026-03-02**（5cca6b31，作者 arnab-logs），`## Spam, Automation, and Bad-Faith Contributions` 已列五级处置（PR closure / Issue locking / Participation restriction / Escalation / Account banning）—— 早于 AI Guidance 立节（11-16）八个月。**问「某项目何时开始管 AI」只看 contributing.md 会答错时间。**
+3. **「谁批准了规则」从 merged_by 读不出来（第三次）**：PR #9296 的 merged_by = `kubernetes-prow[bot]`；真正的人类批在 reviews 里（Priyankasaggu11929 以 steering 身份 lgtm、katcosgrove /hold + lgtm、janetkuo APPROVED）。与 Django 禁自合、vouch bot 合并同族 —— **平台层的 merged_by 对治理合并不可用**。
+4. **「罚则被写下 ≠ 罚则被引用执行」**：全库找不到一条「因违反 AI 政策被移出 org」的公开记录；`kubernetes/org` 的 `area/github-membership` issue 共 3,167 条，全部是 `REQUEST: New membership`。近 100 次 `config/kubernetes/org.yaml` 提交（2026-10-13 → 12-18）里 add-ish **70**、remove-ish **13**，移除 commit 有 `0015a8ea`（Remove jmdeal）/ `4e906a65`（remove k8s-release-robot，**6 小时后被 `d765fe65` Revert** —— 一个当场撤销的移除，找不到原因字段）。
+5. **「治理文本改了两次，谁有权改它的名单四年没动」**：`contributors/guide/OWNERS` 最后一次改动是 **2022-11-01**（86a9a7a2），approvers 只有 `mrbobbytables` 一人；而它管的 `contributing.md` 在 2026 年改了 2 次。**「可修订人数」是一个可以跨项目比较的指标**（→ 已写入 registry `signals_to_monitor`）。
+6. **「自陈背书」三天内消失（Eclipse AI Registry 12-18 → 12-22）**：12-18 队列记 21 个 vendor 仓里 **8 个 `inferred: true`**（自陈「该组织并未背书」），12-22 实测 `vendors.json` 23 条记录里 **`inferred: true` 已归零**、根目录仍无 CODEOWNERS / GOVERNANCE / MAINTAINERS、**6★**、187 天建仓 —— **「信任注册表」自己不写治理文件，自陈的『未背书』标记也能一夜清空**。
+7. **「有 feed 也无增量」之后的新形态：有源码也不等于有增量（OSAIDefense.org）**：站 200 / 159,214 B，站源码 BSD 2-Clause 开在 `github.com/OSAIDefense/www` 可核 —— 但 tracker 是静态页，**开源了网站 ≠ 开源了一个可增量取数的数据对象**。判据：**看有没有一个「随时间变化的、可机读的对象」**（与 12-16 起的「作者实体/研究页 ≠ 来源」判例同族，已达第四次）。
